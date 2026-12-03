@@ -1,0 +1,5 @@
+date,type,item_id,name,qty,unit_price,amount,store,note
+2025-03-02,buy,sv08.5-167,Eevee ex,1,95.00,95.00,local card shop,example
+2026-04-18,buy,sv08.5-161,Umbreon ex,1,760.00,760.00,eBay,example
+2026-11-06,buy,sealed/delta-reign-etb,Delta Reign Elite Trainer Box,2,49.99,107.98,Target,example
+2026-11-14,buy,me06-138,Mega Rayquaza ex,1,280.00,280.00,TCGplayer,example

@@ -1,0 +1,11 @@
+Where these fixtures come from (built 2026-12-02):
+
+collection.csv, ledger.csv  an example binder: the cards and the Delta Reign ETB are real products,
+                            the costs, stores and dates you bought them are made up.
+prices.csv                  written by card-price. The 2026-12-02 rows are real: TCGplayer market prices
+                            from TCGdex that day (Umbreon ex sv08.5-161 $1,077.81, Eevee ex sv08.5-167
+                            $140.20, Mega Rayquaza ex me06-138 $302.85) and the Delta Reign ETB's
+                            TCGplayer market price ($77.52, from card-scout's research). Every EARLIER
+                            row is made-up example history, there to show the trailing rule.
+drops.json                  real products, dates, MSRPs and sources; see its _note for the two scores
+                            set by hand.

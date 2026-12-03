@@ -1,0 +1,37 @@
+{
+  "_note": "Seller fees resale.py uses for 'fees' and 'sold'. US sites, checked 2026-12-02 on the official pages below. Fees change: check current before you rely on them, and use your own invoice when it differs.",
+  "checked": "2026-12-02",
+  "ebay": {
+    "name": "eBay (US), seller without an eBay Store",
+    "category": "Toys & Hobbies > Collectible Card Games (the same rate covers Non-Sport and Sports Trading Cards)",
+    "final_value_fee": [
+      {"up_to": 7500, "pct": 13.25},
+      {"over": 7500, "pct": 2.35}
+    ],
+    "final_value_fee_rule": "13.25% on the total amount of the sale up to $7,500, calculated per item, plus 2.35% on the portion over $7,500",
+    "fee_base": "the total amount of the sale: item price, shipping and handling charged to the buyer, and sales tax",
+    "per_order_fee": [
+      {"up_to": 10, "fee": 0.30},
+      {"over": 10, "fee": 0.40}
+    ],
+    "below_standard": "a Below Standard account pays an extra 6% on final value fees (not modelled here)",
+    "store_note": "eBay Store subscribers have their own rates: use your invoice",
+    "source": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+    "check": "check current"
+  },
+  "tcgplayer": {
+    "name": "TCGplayer Marketplace seller (Level 1-4 account), US order",
+    "commission_pct": 10.75,
+    "commission_cap_per_product": 75,
+    "commission_base": "the order subtotal (the items), capped at $75 per product sold",
+    "transaction_pct": 2.5,
+    "transaction_fixed": 0.30,
+    "transaction_base": "the order total: items + shipping + tax",
+    "international_transaction_pct": 3.5,
+    "commission_changed": "raised from 10.25% to 10.75%, and the cap from $50 to $75, on 2026-02-10",
+    "pro_note": "Pro, Sync and Direct sellers have other rates: use your invoice",
+    "source": "https://help.tcgplayer.com/hc/en-us/articles/201357836-TCGplayer-Fees",
+    "also": "https://seller.tcgplayer.com/blog/important-changes-to-tcgplayer-direct-minimum-pricing-and-marketplace-fees",
+    "check": "check current"
+  }
+}
