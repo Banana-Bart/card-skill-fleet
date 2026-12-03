@@ -1,0 +1,56 @@
+{
+ "category": "Pokemon",
+ "id": "sv08.5-006",
+ "localId": "006",
+ "name": "Leafeon ex",
+ "rarity": "Double rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.624Z",
+   "unit": "EUR",
+   "idProduct": 805395,
+   "avg": 3.81,
+   "low": 0.79,
+   "trend": 3.64,
+   "avg1": 3.92,
+   "avg7": 3.78,
+   "avg30": 3.81,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610361,
+    "lowPrice": 1.99,
+    "midPrice": 3.99,
+    "highPrice": 999,
+    "marketPrice": 2.91,
+    "directLowPrice": null
+   }
+  }
+ },
+ "updated": "2026-06-14T19:08:43+01:00",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/006"
+}

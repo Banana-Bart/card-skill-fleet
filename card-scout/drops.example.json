@@ -1,0 +1,173 @@
+{
+  "_note": "Real products, researched 2026-12-02 from the source URL on each drop. Four are upcoming; the two Delta Reign entries are already released (2026-11-06) and kept as the comparable drops. Dates, prices and limits change: open each source again before you rely on it. Copy to cards/drops.json, then run scout.py score.",
+  "updated": "2026-12-02",
+  "drops": [
+    {
+      "id": "flowing-fists-etb",
+      "name": "Mega Evolution: Flowing Fists Elite Trainer Box",
+      "set": "Flowing Fists",
+      "product": "etb",
+      "release": "2027-02-06",
+      "release_time": "",
+      "msrp": null,
+      "confirmed": true,
+      "source": "https://www.pokemon.com/us/news/the-pokemon-tcg-mega-evolution-flowing-fists-expansion-arrives-february-6-2027",
+      "signals": {
+        "special_set": false,
+        "chase_usd": 302.85,
+        "exclusive": false,
+        "limit_per_customer": 4,
+        "preorders_sold_out": false,
+        "prior_premium_pct": 55.0
+      },
+      "score": 43,
+      "worth_it": false,
+      "why": [
+        "+15 chase card $302.85",
+        "+5 limit 4 per customer",
+        "+15 comparable product sells 55% over MSRP",
+        "+8 product: etb",
+        "under the 75-point bar"
+      ],
+      "note": "Release date from the official pokemon.com news (2026-11-19). MSRP not announced (the Delta Reign ETB was $49.99: https://nerdsnack.com/delta-reign-elite-trainer-box/). Pre-order at Miniature Market $79.99, limit 4 per customer, out of stock on 2026-12-02: https://www.miniaturemarket.com/Pokemon-TCG-Flowing-Fists-Elite-Trainer-Box-Preorder/PKU10739 . chase_usd: Delta Reign's top card, Mega Rayquaza ex SIR me06-138, $302.85 on TCGplayer 2026-12-02 (/card-rarity). prior_premium_pct: Delta Reign ETB at $77.52 on TCGplayer (https://www.pokemonwizard.com/products?group_id=24831, 2026-12-02) vs $49.99 MSRP = +55%."
+    },
+    {
+      "id": "flowing-fists-booster-box",
+      "name": "Mega Evolution: Flowing Fists Booster Box (36 packs)",
+      "set": "Flowing Fists",
+      "product": "booster-box",
+      "release": "2027-02-06",
+      "release_time": "",
+      "msrp": null,
+      "confirmed": true,
+      "source": "https://www.miniaturemarket.com/Pokemon-TCG-Flowing-Fists-Booster-Box-36-Preorder/PKU10728-BOX",
+      "signals": {
+        "special_set": false,
+        "chase_usd": 302.85,
+        "exclusive": false,
+        "limit_per_customer": 4,
+        "preorders_sold_out": false,
+        "prior_premium_pct": null
+      },
+      "score": 30,
+      "worth_it": false,
+      "why": [
+        "+15 chase card $302.85",
+        "+5 limit 4 per customer",
+        "+10 product: booster-box",
+        "under the 75-point bar"
+      ],
+      "note": "Set release 2027-02-06 per pokemon.com. Miniature Market pre-order $189.99, limit 4 per customer (2026-12-02). MSRP not found. prior_premium_pct not filled: Delta Reign booster box is $194.01 on TCGplayer (pokemonwizard.com, 2026-12-02) but its MSRP was not verified."
+    },
+    {
+      "id": "mega-rayquaza-ex-premium-tournament-collection",
+      "name": "Mega Rayquaza ex Premium Tournament Collection",
+      "set": "",
+      "product": "collection",
+      "release": "2027-02-12",
+      "release_time": "",
+      "msrp": 49.99,
+      "confirmed": true,
+      "source": "https://icv2.com/articles/news/view/63760/new-pokemon-tcg-premium-tournament-collection-inbound",
+      "signals": {
+        "special_set": false,
+        "chase_usd": 0,
+        "exclusive": false,
+        "limit_per_customer": 0,
+        "preorders_sold_out": false,
+        "prior_premium_pct": null
+      },
+      "score": 5,
+      "worth_it": false,
+      "why": [
+        "+5 product: collection",
+        "under the 75-point bar"
+      ],
+      "note": "ICv2: retail $49.99, 8 booster packs, a foil Mega Rayquaza ex promo plus three foil promos, Dragon Shield sleeves and deck box. The promo has no market price yet, so chase_usd is not filled."
+    },
+    {
+      "id": "wonderful-waters-mini-tins",
+      "name": "Wonderful Waters Mini Tin (5 designs)",
+      "set": "",
+      "product": "tin",
+      "release": "2027-01-29",
+      "release_time": "",
+      "msrp": 9.99,
+      "confirmed": false,
+      "source": "https://www.pokeguardian.com/3450977_wonderful-waters-mini-tin-collection-revealed",
+      "signals": {
+        "special_set": false,
+        "chase_usd": 0,
+        "exclusive": false,
+        "limit_per_customer": 0,
+        "preorders_sold_out": false,
+        "prior_premium_pct": null
+      },
+      "score": 0,
+      "worth_it": false,
+      "why": [
+        "+2 product: tin",
+        "-5 rumour: not confirmed",
+        "under the 75-point bar"
+      ],
+      "note": "PokeGuardian (2026-11-16): $9.99 and 2027-01-29 'should' hold, to be confirmed once it sees the sell sheets. 2 booster packs per tin. Rumour until an official or retailer page lists it."
+    },
+    {
+      "id": "delta-reign-pokemon-center-etb",
+      "name": "Delta Reign Pokémon Center Elite Trainer Box",
+      "set": "Delta Reign",
+      "product": "etb",
+      "release": "2026-11-06",
+      "release_time": "",
+      "msrp": 59.99,
+      "confirmed": true,
+      "source": "https://icv2.com/articles/news/view/63514",
+      "signals": {
+        "special_set": false,
+        "chase_usd": 302.85,
+        "exclusive": true,
+        "limit_per_customer": 2,
+        "preorders_sold_out": true,
+        "prior_premium_pct": null
+      },
+      "score": 58,
+      "worth_it": false,
+      "why": [
+        "+15 chase card $302.85",
+        "+10 exclusive to one store",
+        "+10 limit 2 per customer",
+        "+15 pre-orders sold out",
+        "+8 product: etb",
+        "not worth_it: released 26 days ago: in stores now (track it with /card-price)"
+      ],
+      "note": "RELEASED 2026-11-06 (listed as the most recent comparable drop). ICv2: Pokémon Center pre-orders sold out as fast as they opened. $59.99 and a limit of 2 per customer: https://polkastarter.com/blog/delta-reign-preorders-sold-out (2026-10-01); $59.99 also at https://nerdsnack.com/delta-reign-elite-trainer-box/ . TCGplayer market $140.45 on 2026-12-02 (pokemonwizard.com)."
+    },
+    {
+      "id": "delta-reign-etb",
+      "name": "Delta Reign Elite Trainer Box",
+      "set": "Delta Reign",
+      "product": "etb",
+      "release": "2026-11-06",
+      "release_time": "",
+      "msrp": 49.99,
+      "confirmed": true,
+      "source": "https://nerdsnack.com/delta-reign-elite-trainer-box/",
+      "signals": {
+        "special_set": false,
+        "chase_usd": 302.85,
+        "exclusive": false,
+        "limit_per_customer": 0,
+        "preorders_sold_out": false,
+        "prior_premium_pct": null
+      },
+      "score": 23,
+      "worth_it": false,
+      "why": [
+        "+15 chase card $302.85",
+        "+8 product: etb",
+        "not worth_it: released 26 days ago: in stores now (track it with /card-price)"
+      ],
+      "note": "RELEASED 2026-11-06. 9 packs and a Kyogre promo at $49.99 MSRP. TCGplayer market $77.52 on 2026-12-02 (https://www.pokemonwizard.com/products?group_id=24831)."
+    }
+  ]
+}

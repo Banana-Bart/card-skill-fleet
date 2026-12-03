@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- Hand-written: the JSON-LD shape a Shopify game store emits (@graph, an offers list, http://schema.org values).
+     Placeholder store and prices; the second Product is a "you may also like" item that must not win. -->
+<html><head><title>Pokemon TCG: Pokemon Day 2027 Collection | Example Games</title>
+<script type="application/ld+json">
+{"@context": "http://schema.org", "@graph": [
+  {"@type": "Organization", "name": "Example Games", "url": "https://games.example"},
+  {"@type": "Product", "name": "Pokemon TCG: Pokemon Day 2027 Collection", "sku": "PKM-DAY-2027",
+   "brand": {"@type": "Brand", "name": "Pokemon"},
+   "offers": [
+     {"@type": "Offer", "sku": "PKM-DAY-2027", "availability": "http://schema.org/InStock",
+      "price": "14.99", "priceCurrency": "USD", "url": "https://games.example/products/pokemon-day-2027-collection"}
+   ]},
+  {"@type": "Product", "name": "Card sleeves (65)",
+   "offers": {"@type": "Offer", "availability": "http://schema.org/OutOfStock", "price": "8.99"}}
+]}
+</script></head><body><h1>Pokemon TCG: Pokemon Day 2027 Collection</h1></body></html>

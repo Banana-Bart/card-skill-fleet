@@ -1,0 +1,56 @@
+{
+ "category": "Pokemon",
+ "id": "sv08.5-144",
+ "localId": "144",
+ "name": "Leafeon ex",
+ "rarity": "Special illustration rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.651Z",
+   "unit": "EUR",
+   "idProduct": 805538,
+   "avg": 250.01,
+   "low": 110,
+   "trend": 245.23,
+   "avg1": 214,
+   "avg7": 206.52,
+   "avg30": 230.63,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610499,
+    "lowPrice": 230.01,
+    "midPrice": 270.99,
+    "highPrice": 1249.99,
+    "marketPrice": 236.42,
+    "directLowPrice": null
+   }
+  }
+ },
+ "updated": "2026-06-14T19:08:43+01:00",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/144"
+}

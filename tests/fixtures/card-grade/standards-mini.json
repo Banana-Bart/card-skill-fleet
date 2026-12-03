@@ -1,0 +1,25 @@
+{
+  "_note": "Test fixture: a made-up grader with three grades and a two-level fee table.",
+  "checked": "2026-12-02",
+  "graders": {
+    "TEST": {
+      "source": "https://example.com/standards",
+      "centering": [
+        {"grade": 10, "label": "T10", "front": 52, "back": 60, "stated": true},
+        {"grade": 8, "label": "T8", "front": 70, "back": null, "stated": true},
+        {"grade": 1, "label": "T1", "front": null, "back": null, "stated": true}
+      ]
+    }
+  },
+  "fees": {
+    "TEST": {
+      "checked": "2026-12-02",
+      "source": "https://example.com/fees",
+      "levels": [
+        {"name": "Cheap", "price": 20, "max_value": 300},
+        {"name": "Dear", "price": 100, "max_value": 3000}
+      ],
+      "above_top": "pass --fee"
+    }
+  }
+}

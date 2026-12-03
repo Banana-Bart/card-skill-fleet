@@ -1,0 +1,37 @@
+{
+  "_note": "Copy this file to cards/config.json and make every number yours. Fees, postage rules and store limits change: check them before you rely on them.",
+  "budget": {
+    "monthly_limit": 300,
+    "per_item_max": 200,
+    "max_qty_per_product": 2,
+    "reserve": 0,
+    "sales_tax_pct": 8.0,
+    "allow_preorders": true,
+    "blocked": []
+  },
+  "scout": {
+    "worth_it_score": 75,
+    "horizon_days": 90
+  },
+  "stores": {
+    "check_every_minutes": 10,
+    "min_minutes_between_checks": 5
+  },
+  "snipe": {
+    "arrive_minutes_early": 10,
+    "refresh_seconds": 15
+  },
+  "resale": {
+    "marketplace": "ebay",
+    "min_gain_pct": 30,
+    "trail_pct": 8,
+    "min_points": 4,
+    "max_hold_days": 365
+  },
+  "ship": {
+    "handling_days": 2
+  },
+  "grade": {
+    "grader": "PSA"
+  }
+}

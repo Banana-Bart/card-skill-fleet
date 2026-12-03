@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!-- Hand-written: a Product whose offers is an AggregateOffer with nested Offers (sold out new, pre-order open). -->
+<html><head><title>Elite Trainer Box | Example Store</title>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "Pokemon TCG: Flowing Fists Elite Trainer Box",
+ "offers": {"@type": "AggregateOffer", "lowPrice": "49.99", "highPrice": "54.99", "priceCurrency": "USD", "offerCount": 2,
+   "offers": [
+     {"@type": "Offer", "price": "49.99", "availability": "https://schema.org/OutOfStock"},
+     {"@type": "Offer", "price": "54.99", "availability": "https://schema.org/PreOrder"}
+   ]}}
+</script></head><body></body></html>

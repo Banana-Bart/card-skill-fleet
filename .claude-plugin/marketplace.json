@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "card-skill",
+  "description": "The Card skill pack for Claude",
+  "owner": {
+    "name": "Jake Schincariol",
+    "url": "https://opusjake.ai"
+  },
+  "plugins": [
+    {
+      "name": "card-skill",
+      "description": "Eleven Claude skills for Pokémon cards: find the rarest upcoming drops, check where they're in stock, line up the order on release, budget, track prices, spot chase cards, keep your collection, check fakes, predict grades, resell at the peak and ship every sale.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/Jakeschincariol/card-skill"
+    }
+  ]
+}

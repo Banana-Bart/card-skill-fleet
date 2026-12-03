@@ -1,0 +1,46 @@
+{
+ "cardCount": {
+  "firstEd": 0,
+  "holo": 62,
+  "normal": 69,
+  "official": 86,
+  "reverse": 76,
+  "total": 122
+ },
+ "cards": [
+  {
+   "id": "me04-001",
+   "image": "https://assets.tcgdex.net/en/me/me04/001",
+   "localId": "001",
+   "name": "Weedle"
+  },
+  {
+   "id": "me04-002",
+   "image": "https://assets.tcgdex.net/en/me/me04/002",
+   "localId": "002",
+   "name": "Kakuna"
+  },
+  {
+   "id": "me04-003",
+   "image": "https://assets.tcgdex.net/en/me/me04/003",
+   "localId": "003",
+   "name": "Beedrill ex"
+  }
+ ],
+ "id": "me04",
+ "legal": {
+  "expanded": true,
+  "standard": false
+ },
+ "logo": "https://assets.tcgdex.net/en/me/me04/logo",
+ "name": "Chaos Rising",
+ "releaseDate": "2026-05-22",
+ "serie": {
+  "id": "me",
+  "name": "Mega Evolution"
+ },
+ "symbol": "https://assets.tcgdex.net/univ/me/me04/symbol",
+ "abbreviation": {
+  "official": "CRI"
+ }
+}

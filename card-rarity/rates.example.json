@@ -1,0 +1,20 @@
+{
+  "_note": "ESTIMATES, not official odds. The Pokémon Company does not publish pull rates. These come from community pack-opening counts and change with the sample. Copy this file, check the source, and replace the numbers when a bigger study appears.",
+  "label": "ESTIMATES from a community count of 1,200 booster packs (Prismatic Evolutions, January 2025)",
+  "set": "sv08.5",
+  "name": "Prismatic Evolutions",
+  "source": "https://aquitaz.se/en/blogs/nyheter/prismatic-evolutions-dragfrekvenser-avslojade-special-illustration-rares-dubbel-sa-latta-att-fa-tag-pa",
+  "also_seen": [
+    "https://www.mirajtrading.com/blogs/news/prismatic-evolutions-pull-rates-revealed (same SIR 1 in 45, Hyper rare 1 in 180, ACE SPEC 1 in 21; lists full-art trainers at 1 in 16)",
+    "https://josephwriteranderson.squarespace.com/blog/prismatic-evolutions-pull-rates-whats-your-chance-of-pulling-an-umbreon (a 2,700-pack count from Whatnot streams: SIR almost 2%, Hyper rare 0.6%, ACE SPEC 3.4%)"
+  ],
+  "sample_packs": 1200,
+  "read_on": "2026-12-02",
+  "rates": {
+    "Special illustration rare": {"one_in": 45},
+    "Hyper rare": {"one_in": 180},
+    "Ultra Rare": {"one_in": 13},
+    "ACE SPEC Rare": {"one_in": 21},
+    "Double rare": {"one_in": null, "_note": "no published rate found for this set: left out of the EV"}
+  }
+}

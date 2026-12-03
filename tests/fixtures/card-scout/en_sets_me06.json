@@ -1,0 +1,44 @@
+{
+ "cardCount": {
+  "firstEd": 0,
+  "holo": 58,
+  "normal": 83,
+  "official": 103,
+  "reverse": 87,
+  "total": 141
+ },
+ "cards": [
+  {
+   "id": "me06-001",
+   "image": "https://assets.tcgdex.net/en/me/me06/001",
+   "localId": "001",
+   "name": "Heracross"
+  },
+  {
+   "id": "me06-002",
+   "image": "https://assets.tcgdex.net/en/me/me06/002",
+   "localId": "002",
+   "name": "Surskit"
+  },
+  {
+   "id": "me06-003",
+   "image": "https://assets.tcgdex.net/en/me/me06/003",
+   "localId": "003",
+   "name": "Masquerain"
+  }
+ ],
+ "id": "me06",
+ "legal": {
+  "expanded": true,
+  "standard": false
+ },
+ "name": "Delta Reign",
+ "releaseDate": "2026-11-06",
+ "serie": {
+  "id": "me",
+  "name": "Mega Evolution"
+ },
+ "abbreviation": {
+  "official": "DLR"
+ }
+}

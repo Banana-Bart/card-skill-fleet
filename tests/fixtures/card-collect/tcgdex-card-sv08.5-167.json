@@ -1,0 +1,138 @@
+{
+ "category": "Pokemon",
+ "id": "sv08.5-167",
+ "illustrator": "tono",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/167",
+ "localId": "167",
+ "name": "Eevee ex",
+ "rarity": "Special illustration rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "variants_detailed": [
+  {
+   "type": "holo",
+   "size": "standard",
+   "thirdParty": {
+    "cardmarket": 805561,
+    "tcgplayer": 610522
+   },
+   "variantId": "jr7oetx1mqug9",
+   "pricing": {
+    "cardmarket": {
+     "updated": "2026-12-02T15:41:47.616Z",
+     "unit": "EUR",
+     "idProduct": 805561,
+     "avg": 126.23,
+     "low": 56.28,
+     "trend": 125.84,
+     "avg1": 110,
+     "avg7": 113.69,
+     "avg30": 133.07,
+     "avg-holo": null,
+     "low-holo": null,
+     "trend-holo": 0,
+     "avg1-holo": null,
+     "avg7-holo": null,
+     "avg30-holo": null
+    },
+    "tcgplayer": {
+     "unit": "USD",
+     "updated": "2026-12-02T15:42:02.041Z",
+     "holofoil": {
+      "productId": 610522,
+      "lowPrice": 114.49,
+      "midPrice": 152.5,
+      "highPrice": 3000.43,
+      "marketPrice": 140.2,
+      "directLowPrice": null
+     }
+    }
+   }
+  }
+ ],
+ "dexId": [
+  133
+ ],
+ "hp": 200,
+ "types": [
+  "Colorless"
+ ],
+ "stage": "Basic",
+ "suffix": "ex",
+ "abilities": [
+  {
+   "type": "Ability",
+   "name": "Rainbow DNA",
+   "effect": "This Pokémon can evolve into any Pokémon ex that evolves from Eevee if you play it from your hand onto this Pokémon. (This Pokémon can't evolve during your first turn or the turn you play it.)"
+  }
+ ],
+ "attacks": [
+  {
+   "cost": [
+    "Fire",
+    "Water",
+    "Lightning"
+   ],
+   "name": "Coruscating Quartz",
+   "damage": 200
+  }
+ ],
+ "weaknesses": [
+  {
+   "type": "Fighting",
+   "value": "×2"
+  }
+ ],
+ "retreat": 1,
+ "regulationMark": "H",
+ "legal": {
+  "standard": true,
+  "expanded": true
+ },
+ "updated": "2026-06-14T19:08:43+01:00",
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.616Z",
+   "unit": "EUR",
+   "idProduct": 805561,
+   "avg": 126.23,
+   "low": 56.28,
+   "trend": 125.84,
+   "avg1": 110,
+   "avg7": 113.69,
+   "avg30": 133.07,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610522,
+    "lowPrice": 114.49,
+    "midPrice": 152.5,
+    "highPrice": 3000.43,
+    "marketPrice": 140.2,
+    "directLowPrice": null
+   }
+  }
+ }
+}

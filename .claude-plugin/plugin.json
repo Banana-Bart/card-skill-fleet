@@ -1,0 +1,22 @@
+{
+  "name": "card-skill",
+  "description": "11 Claude skills that find the rarest Pokémon card drops, track where they're in stock, line up your order the second they release, and resell at the peak. Nothing is bought or sold without your yes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Jake Schincariol",
+    "url": "https://opusjake.ai"
+  },
+  "homepage": "https://github.com/Jakeschincariol/card-skill",
+  "repository": "https://github.com/Jakeschincariol/card-skill",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-skills",
+    "pokemon-tcg",
+    "trading-cards",
+    "collectibles",
+    "resale",
+    "price-tracker"
+  ],
+  "skills": "./"
+}

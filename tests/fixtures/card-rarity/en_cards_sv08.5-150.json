@@ -1,0 +1,56 @@
+{
+ "category": "Pokemon",
+ "id": "sv08.5-150",
+ "localId": "150",
+ "name": "Glaceon ex",
+ "rarity": "Special illustration rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.634Z",
+   "unit": "EUR",
+   "idProduct": 805544,
+   "avg": 194.22,
+   "low": 98.99,
+   "trend": 164.31,
+   "avg1": 168,
+   "avg7": 153.39,
+   "avg30": 180.05,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610505,
+    "lowPrice": 187.95,
+    "midPrice": 224.17,
+    "highPrice": 1952.22,
+    "marketPrice": 206.79,
+    "directLowPrice": 221.77
+   }
+  }
+ },
+ "updated": "2026-09-06T11:00:03+01:00",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/150"
+}

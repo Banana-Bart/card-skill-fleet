@@ -1,0 +1,56 @@
+{
+ "category": "Pokemon",
+ "id": "sv08.5-179",
+ "localId": "179",
+ "name": "Pikachu ex",
+ "rarity": "Hyper rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.616Z",
+   "unit": "EUR",
+   "idProduct": 805573,
+   "avg": 59.23,
+   "low": 24,
+   "trend": 58.51,
+   "avg1": 58.98,
+   "avg7": 99.35,
+   "avg30": 66.47,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610534,
+    "lowPrice": 36,
+    "midPrice": 47.99,
+    "highPrice": 999,
+    "marketPrice": 38.69,
+    "directLowPrice": null
+   }
+  }
+ },
+ "updated": "2026-06-14T19:08:43+01:00",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/179"
+}

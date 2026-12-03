@@ -1,0 +1,297 @@
+import io
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from contextlib import redirect_stdout, redirect_stderr
+
+from _load import load, ROOT, FIX
+
+stock = load("card-stock", "stock")
+
+SF = os.path.join(FIX, "card-stock")
+NOW = "2026-12-02T21:30:00-05:00"
+GS = "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-elite-trainer-box/20036324.html"
+
+
+def page(name):
+    with open(os.path.join(SF, name), "rb") as fh:
+        return fh.read()
+
+
+def parse(name):
+    return stock.parse_page(page(name))
+
+
+class FakeNet(object):
+    """Stands in for http_get: url -> bytes, or an exception to raise. Records every call."""
+
+    def __init__(self, answers):
+        self.answers = answers
+        self.calls = []
+
+    def __call__(self, url, headers=None):
+        self.calls.append(url)
+        a = self.answers[url]
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+
+class Net(unittest.TestCase):
+    def setUp(self):
+        self.real = stock.http_get
+
+    def tearDown(self):
+        stock.http_get = self.real
+
+    def use(self, answers):
+        fake = FakeNet(answers)
+        stock.http_get = fake
+        return fake
+
+
+class Availability(unittest.TestCase):
+    def test_schema_values_in_every_spelling(self):
+        cases = {"https://schema.org/InStock": "in_stock", "http://schema.org/InStock/": "in_stock",
+                 "schema:LimitedAvailability": "in_stock", "InStoreOnly": "in_stock", "in stock": "in_stock",
+                 "https://schema.org/PreOrder": "preorder", "PreSale": "preorder",
+                 "BackOrder": "backorder", "https://schema.org/OutOfStock": "out_of_stock",
+                 "SoldOut": "out_of_stock", "Discontinued": "out_of_stock", "": None, "Maybe": None, None: None}
+        for raw, want in cases.items():
+            self.assertEqual(stock.norm_availability(raw), want, raw)
+
+    def test_prices(self):
+        self.assertEqual(stock.to_price("$1,077.81"), 1077.81)
+        self.assertEqual(stock.to_price(49.99), 49.99)
+        self.assertIsNone(stock.to_price("free"))
+        self.assertIsNone(stock.to_price(0))
+
+
+class RealPages(unittest.TestCase):
+    """Cut from pages fetched on 2026-12-02 with this tool's User-Agent."""
+
+    def test_gamestop_json_ld_offer_list(self):
+        r = parse("gamestop-30th-celebration-etb.html")
+        self.assertEqual((r["status"], r["price"], r["via"]), ("out_of_stock", 99.99, "json-ld"))
+        self.assertEqual(r["name"], "Pokemon Trading Card Game: 30th Celebration Elite Trainer Box")
+
+    def test_miniature_market_microdata(self):
+        r = parse("miniaturemarket-flowing-fists-etb.html")
+        self.assertEqual((r["status"], r["price"], r["via"]), ("out_of_stock", 79.99, "microdata"))
+
+    def test_pages_that_mention_captcha_are_not_block_pages(self):
+        for name in ("walmart-30th-celebration-etb.html", "target-phantasmal-flames-etb.html"):
+            r = parse(name)
+            self.assertEqual(r["status"], "unknown", name)
+            self.assertEqual(r["via"], "text", name)
+            self.assertIn("check it in your browser", r["note"])
+        self.assertEqual(parse("walmart-30th-celebration-etb.html")["price"], 118.75)
+
+    def test_a_shopify_429_page_is_a_block(self):
+        r = parse("shopify-429.html")
+        self.assertEqual((r["status"], r["via"]), ("unknown", "blocked"))
+
+
+class SchemaShapes(unittest.TestCase):
+    def test_every_shape(self):
+        table = [
+            ("shopify-graph-instock.html", "in_stock", 14.99, "json-ld", "InStock"),
+            ("aggregate-offer-nested.html", "preorder", 54.99, "json-ld", "PreOrder"),
+            ("aggregate-offer-flat.html", "in_stock", 29.99, "json-ld", "InStock"),
+            ("productgroup-variants.html", "backorder", 599.9, "json-ld", "BackOrder"),
+            ("limited-schema-prefix.html", "in_stock", 129.99, "json-ld", "LimitedAvailability"),
+            ("discontinued.html", "out_of_stock", 21.99, "json-ld", "Discontinued"),
+            ("bare-offer.html", "in_stock", 31.99, "json-ld", "InStock"),
+            ("microdata-link.html", "preorder", 49.99, "microdata", "PreOrder"),
+            ("microdata-text.html", "in_stock", 161.64, "microdata", "In stock"),
+        ]
+        for name, status, price, via, raw in table:
+            with self.subTest(name):
+                r = parse(name)
+                self.assertEqual((r["status"], r["price"], r["via"], r["availability"]), (status, price, via, raw))
+
+    def test_the_first_product_wins_over_recommendations(self):
+        self.assertEqual(parse("shopify-graph-instock.html")["name"], "Pokemon TCG: Pokemon Day 2027 Collection")
+
+    def test_a_broken_json_ld_block_falls_back_to_microdata(self):
+        r = parse("microdata-link.html")
+        self.assertIn("did not parse", r["note"])
+
+    def test_robot_and_challenge_pages(self):
+        for name in ("robot-or-human.html", "cloudflare-challenge.html"):
+            r = parse(name)
+            self.assertEqual((r["status"], r["via"]), ("unknown", "blocked"), name)
+
+    def test_a_page_with_nothing(self):
+        r = stock.parse_page(b"<html><head><title>Pokemon</title></head><body>Add to cart</body></html>")
+        self.assertEqual((r["status"], r["via"]), ("unknown", "text"))
+
+
+class Check(Net):
+    STORES = {"min_minutes_between_checks": 5}
+
+    def items(self, *urls_stores):
+        return [{"drop_id": "d", "name": "Item %d" % i, "store": s, "url": u, "max_price": None}
+                for i, (u, s) in enumerate(urls_stores)]
+
+    def test_one_get_per_url_with_a_pause_between(self):
+        fake = self.use({GS: page("gamestop-30th-celebration-etb.html"),
+                         "https://a.example/1": page("shopify-graph-instock.html")})
+        slept = []
+        res, new, notes = stock.check_items(self.items((GS, "GameStop"), ("https://a.example/1", "A")),
+                                            {}, self.STORES, NOW, sleep=slept.append)
+        self.assertEqual(fake.calls, [GS, "https://a.example/1"])
+        self.assertEqual(slept, [stock.PAUSE])
+        self.assertEqual([r["status"] for r in res], ["out_of_stock", "in_stock"])
+        self.assertEqual(res[0]["http"], 200)
+        self.assertEqual(res[0]["checked_at"], NOW)
+        self.assertEqual(len(new), 1)
+        self.assertTrue(new[0].startswith("NEW: in stock  Item 1 at A, $14.99"))
+
+    def test_403_429_and_robot_pages_stop_that_store_for_the_run(self):
+        fake = self.use({"https://b.example/1": stock.HttpError(403), "https://b.example/2": page("bare-offer.html"),
+                         "https://c.example/1": stock.HttpError(429),
+                         "https://w.example/1": page("robot-or-human.html"), "https://w.example/2": b"",
+                         "https://ok.example/1": page("bare-offer.html")})
+        items = self.items(("https://b.example/1", "B"), ("https://b.example/2", "B"),
+                           ("https://c.example/1", "C"), ("https://w.example/1", "Walmart"),
+                           ("https://w.example/2", "Walmart"), ("https://ok.example/1", "OK"))
+        res, _, _ = stock.check_items(items, {}, self.STORES, NOW, sleep=lambda s: None)
+        self.assertEqual(fake.calls, ["https://b.example/1", "https://c.example/1", "https://w.example/1",
+                                      "https://ok.example/1"])
+        self.assertEqual([r["via"] for r in res], ["blocked"] * 5 + ["json-ld"])
+        self.assertEqual([r["status"] for r in res], ["unknown"] * 5 + ["in_stock"])
+        self.assertEqual(res[0]["http"], 403)
+        self.assertIn("skipped: B refused a request (HTTP 403)", res[1]["note"])
+        self.assertIn("skipped: Walmart showed a robot check", res[4]["note"])
+
+    def test_no_answer_and_404(self):
+        self.use({"https://slow.example/1": OSError("timed out"), "https://slow.example/2": b"",
+                  "https://g.example/1": stock.HttpError(404)})
+        items = self.items(("https://slow.example/1", "Slow"), ("https://slow.example/2", "Slow"),
+                           ("https://g.example/1", "G"))
+        res, _, _ = stock.check_items(items, {}, self.STORES, NOW, sleep=lambda s: None)
+        self.assertEqual(res[0]["note"], "no answer: timed out")
+        self.assertIn("did not answer earlier this run", res[1]["note"])
+        self.assertEqual((res[2]["http"], res[2]["via"]), (404, "text"))
+        self.assertIn("not listed yet", res[2]["note"])
+
+    def test_the_minimum_interval_and_force(self):
+        prev = {"results": [{"url": GS, "store": "GameStop", "status": "out_of_stock", "price": 99.99,
+                             "checked_at": "2026-12-02T21:27:00-05:00", "via": "json-ld", "http": 200}]}
+        fake = self.use({GS: page("shopify-graph-instock.html")})
+        res, new, notes = stock.check_items(self.items((GS, "GameStop")), prev, self.STORES, NOW)
+        self.assertEqual(fake.calls, [])
+        self.assertEqual(res[0]["status"], "out_of_stock")
+        self.assertIn("checked 3 min ago (minimum 5 min", notes[0])
+        res, new, _ = stock.check_items(self.items((GS, "GameStop")), prev, self.STORES, NOW, force=True)
+        self.assertEqual(fake.calls, [GS])
+        self.assertEqual(res[0]["status"], "in_stock")
+        self.assertEqual(len(new), 1)
+        res, _, _ = stock.check_items(self.items((GS, "GameStop")), prev, self.STORES, "2026-12-02T21:33:00-05:00")
+        self.assertEqual(len(fake.calls), 2)
+
+    def test_new_lines_only_on_a_change_to_in_stock_or_preorder(self):
+        old = {"status": "in_stock"}
+        r = {"status": "in_stock", "name": "X", "store": "S", "price": 70.0, "url": "u"}
+        self.assertIsNone(stock.new_line(r, old))
+        self.assertIn("NEW: preorder", stock.new_line(dict(r, status="preorder"), old))
+        self.assertIsNone(stock.new_line(dict(r, status="out_of_stock"), None))
+        self.assertIn("(over your max $59.99)", stock.new_line(r, None, 59.99))
+
+    def test_http_get_identifies_itself(self):
+        seen = {}
+
+        class Resp(object):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return b"ok"
+
+        def fake_urlopen(req, timeout=None):
+            seen["ua"] = req.get_header("User-agent")
+            seen["timeout"] = timeout
+            return Resp()
+
+        real = stock.urllib.request.urlopen
+        stock.urllib.request.urlopen = fake_urlopen
+        try:
+            self.assertEqual(self.real("https://x.example/"), b"ok")
+        finally:
+            stock.urllib.request.urlopen = real
+        self.assertEqual(seen["ua"], "card-skill/1.0 (+https://github.com/Jakeschincariol/card-skill)")
+        self.assertEqual(seen["timeout"], 20)
+
+
+class Cli(Net):
+    def setUp(self):
+        Net.setUp(self)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = self.tmp.name
+        shutil.copy(os.path.join(FIX, "card-snipe", "drops.json"), os.path.join(self.d, "drops.json"))
+
+    def tearDown(self):
+        Net.tearDown(self)
+        self.tmp.cleanup()
+
+    def run_cli(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = stock.main(argv)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_add_check_mark_show(self):
+        code, out, _ = self.run_cli(["add", "--dir", self.d, "--drop", "pokemon-day-2027-collection",
+                                     "--store", "Example Games", "--url", "https://games.example/p/day-2027"])
+        self.assertEqual(code, 0)
+        self.assertIn("max $14.99", out)
+        with open(os.path.join(self.d, "watch.json"), encoding="utf-8") as fh:
+            w = json.load(fh)
+        self.assertEqual(w["items"][0]["name"], "Pokémon Day 2027 Collection")
+        self.run_cli(["add", "--dir", self.d, "--name", "30th ETB", "--store", "GameStop", "--url", GS])
+        self.use({"https://games.example/p/day-2027": page("shopify-graph-instock.html"),
+                  GS: page("gamestop-30th-celebration-etb.html")})
+        stock.PAUSE, pause = 0, stock.PAUSE
+        try:
+            code, out, _ = self.run_cli(["check", "--dir", self.d, "--now", NOW])
+        finally:
+            stock.PAUSE = pause
+        self.assertEqual(code, 0)
+        self.assertIn("NEW: in stock  Pokémon Day 2027 Collection at Example Games, $14.99", out)
+        with open(os.path.join(self.d, "stock.json"), encoding="utf-8") as fh:
+            doc = json.load(fh)
+        self.assertEqual(doc["checked"], NOW)
+        for key in ("url", "store", "name", "drop_id", "status", "price", "checked_at", "http", "via"):
+            self.assertIn(key, doc["results"][0])
+        code, out, _ = self.run_cli(["mark", "--dir", self.d, GS, "in_stock", "--price", "99.99",
+                                     "--now", "2026-12-02T21:40:00-05:00"])
+        self.assertIn("NEW: in stock  30th ETB at GameStop, $99.99", out)
+        with open(os.path.join(self.d, "stock.json"), encoding="utf-8") as fh:
+            doc = json.load(fh)
+        self.assertEqual([r["via"] for r in doc["results"]], ["json-ld", "browser"])
+        code, _, err = self.run_cli(["mark", "--dir", self.d, GS, "maybe"])
+        self.assertEqual(code, 1)
+        code, out, _ = self.run_cli(["show", "--dir", self.d])
+        self.assertIn("browser", out)
+
+    def test_check_without_a_watch_list(self):
+        code, _, err = self.run_cli(["check", "--dir", self.d])
+        self.assertEqual(code, 1)
+        self.assertIn("stock.py add", err)
+
+    def test_parse_exit_codes(self):
+        code, out, _ = self.run_cli(["parse", os.path.join(SF, "aggregate-offer-nested.html")])
+        self.assertEqual(code, 0)
+        self.assertIn("preorder  $54.99  via json-ld", out)
+        code, _, _ = self.run_cli(["parse", os.path.join(SF, "robot-or-human.html")])
+        self.assertEqual(code, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,161 @@
+{
+ "category": "Pokemon",
+ "id": "me06-001",
+ "localId": "001",
+ "name": "Heracross",
+ "rarity": "Common",
+ "set": {
+  "cardCount": {
+   "official": 103,
+   "total": 141
+  },
+  "id": "me06",
+  "name": "Delta Reign"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": false,
+  "normal": true,
+  "reverse": true,
+  "wPromo": false
+ },
+ "variants_detailed": [
+  {
+   "type": "normal",
+   "size": "standard",
+   "thirdParty": {
+    "tcgplayer": 727563,
+    "cardmarket": 918810
+   },
+   "variantId": "endfynwn4n10gzq",
+   "pricing": {
+    "cardmarket": {
+     "updated": "2026-12-02T15:41:47.634Z",
+     "unit": "EUR",
+     "idProduct": 918810,
+     "avg": 0.03,
+     "low": 0.02,
+     "trend": 0.03,
+     "avg1": 0.05,
+     "avg7": 0.03,
+     "avg30": 0.03,
+     "avg-holo": 0.08,
+     "low-holo": 0.02,
+     "trend-holo": 0.05,
+     "avg1-holo": 0.1,
+     "avg7-holo": 0.06,
+     "avg30-holo": 0.08
+    },
+    "tcgplayer": {
+     "unit": "USD",
+     "updated": "2026-12-02T15:42:03.320Z",
+     "reverse-holofoil": {
+      "productId": 727563,
+      "lowPrice": 0.02,
+      "midPrice": 0.21,
+      "highPrice": 100.21,
+      "marketPrice": 0.22,
+      "directLowPrice": 0.15
+     },
+     "normal": {
+      "productId": 727563,
+      "lowPrice": 0.01,
+      "midPrice": 0.15,
+      "highPrice": 100.12,
+      "marketPrice": 0.13,
+      "directLowPrice": 0.01
+     }
+    }
+   }
+  },
+  {
+   "type": "reverse",
+   "size": "standard",
+   "thirdParty": {
+    "tcgplayer": 727563,
+    "cardmarket": 918810
+   },
+   "variantId": "cm4kqul3x1bwlz1f",
+   "pricing": {
+    "cardmarket": {
+     "updated": "2026-12-02T15:41:47.634Z",
+     "unit": "EUR",
+     "idProduct": 918810,
+     "avg": 0.03,
+     "low": 0.02,
+     "trend": 0.03,
+     "avg1": 0.05,
+     "avg7": 0.03,
+     "avg30": 0.03,
+     "avg-holo": 0.08,
+     "low-holo": 0.02,
+     "trend-holo": 0.05,
+     "avg1-holo": 0.1,
+     "avg7-holo": 0.06,
+     "avg30-holo": 0.08
+    },
+    "tcgplayer": {
+     "unit": "USD",
+     "updated": "2026-12-02T15:42:03.320Z",
+     "reverse-holofoil": {
+      "productId": 727563,
+      "lowPrice": 0.02,
+      "midPrice": 0.21,
+      "highPrice": 100.21,
+      "marketPrice": 0.22,
+      "directLowPrice": 0.15
+     },
+     "normal": {
+      "productId": 727563,
+      "lowPrice": 0.01,
+      "midPrice": 0.15,
+      "highPrice": 100.12,
+      "marketPrice": 0.13,
+      "directLowPrice": 0.01
+     }
+    }
+   }
+  }
+ ],
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.634Z",
+   "unit": "EUR",
+   "idProduct": 918810,
+   "avg": 0.03,
+   "low": 0.02,
+   "trend": 0.03,
+   "avg1": 0.05,
+   "avg7": 0.03,
+   "avg30": 0.03,
+   "avg-holo": 0.08,
+   "low-holo": 0.02,
+   "trend-holo": 0.05,
+   "avg1-holo": 0.1,
+   "avg7-holo": 0.06,
+   "avg30-holo": 0.08
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:03.320Z",
+   "reverse-holofoil": {
+    "productId": 727563,
+    "lowPrice": 0.02,
+    "midPrice": 0.21,
+    "highPrice": 100.21,
+    "marketPrice": 0.22,
+    "directLowPrice": 0.15
+   },
+   "normal": {
+    "productId": 727563,
+    "lowPrice": 0.01,
+    "midPrice": 0.15,
+    "highPrice": 100.12,
+    "marketPrice": 0.13,
+    "directLowPrice": 0.01
+   }
+  }
+ },
+ "updated": "2026-11-15T19:30:18Z",
+ "image": "https://assets.tcgdex.net/en/me/me06/001"
+}

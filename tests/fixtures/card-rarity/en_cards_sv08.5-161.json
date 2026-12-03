@@ -1,0 +1,56 @@
+{
+ "category": "Pokemon",
+ "id": "sv08.5-161",
+ "localId": "161",
+ "name": "Umbreon ex",
+ "rarity": "Special illustration rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.625Z",
+   "unit": "EUR",
+   "idProduct": 805555,
+   "avg": 1257.06,
+   "low": 675,
+   "trend": 1289.68,
+   "avg1": 950,
+   "avg7": 981.41,
+   "avg30": 1121.12,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610516,
+    "lowPrice": 919.9,
+    "midPrice": 1176,
+    "highPrice": 5000,
+    "marketPrice": 1077.81,
+    "directLowPrice": null
+   }
+  }
+ },
+ "updated": "2026-09-06T11:00:03+01:00",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/161"
+}

@@ -1,0 +1,98 @@
+{
+ "category": "Pokemon",
+ "id": "me06-141",
+ "localId": "141",
+ "name": "Mega Rayquaza ex",
+ "rarity": "Mega Hyper Rare",
+ "set": {
+  "cardCount": {
+   "official": 103,
+   "total": 141
+  },
+  "id": "me06",
+  "name": "Delta Reign"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "variants_detailed": [
+  {
+   "type": "holo",
+   "size": "standard",
+   "foil": "gold",
+   "thirdParty": {
+    "tcgplayer": 728062,
+    "cardmarket": 918985
+   },
+   "variantId": "8ebbnojbbdlcw08zyl",
+   "pricing": {
+    "cardmarket": {
+     "updated": "2026-12-02T15:41:47.607Z",
+     "unit": "EUR",
+     "idProduct": 918985,
+     "avg": 193.44,
+     "low": 148,
+     "trend": 145.87,
+     "avg1": 177,
+     "avg7": 179.54,
+     "avg30": 188.24,
+     "avg-holo": null,
+     "low-holo": null,
+     "trend-holo": 0,
+     "avg1-holo": null,
+     "avg7-holo": null,
+     "avg30-holo": null
+    },
+    "tcgplayer": {
+     "unit": "USD",
+     "updated": "2026-12-02T15:42:03.320Z",
+     "holofoil": {
+      "productId": 728062,
+      "lowPrice": 200.22,
+      "midPrice": 227.02,
+      "highPrice": 9999,
+      "marketPrice": 210.92,
+      "directLowPrice": null
+     }
+    }
+   }
+  }
+ ],
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.607Z",
+   "unit": "EUR",
+   "idProduct": 918985,
+   "avg": 193.44,
+   "low": 148,
+   "trend": 145.87,
+   "avg1": 177,
+   "avg7": 179.54,
+   "avg30": 188.24,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:03.320Z",
+   "holofoil": {
+    "productId": 728062,
+    "lowPrice": 200.22,
+    "midPrice": 227.02,
+    "highPrice": 9999,
+    "marketPrice": 210.92,
+    "directLowPrice": null
+   }
+  }
+ },
+ "updated": "2026-11-15T19:30:18Z",
+ "image": "https://assets.tcgdex.net/en/me/me06/141"
+}

@@ -1,0 +1,61 @@
+{
+  "_note": "Shipping rules card-ship uses to pick a method. Checked 2026-12-02 on the official help pages below. Marketplaces change these: check current before you rely on them. The weights are rough estimates, not rules: weigh the packed parcel before you buy a label.",
+  "checked": "2026-12-02",
+  "ebay": {
+    "standard_envelope": {
+      "max_item_price": 20,
+      "max_weight_oz": 3,
+      "max_size_in": [6.125, 11.5],
+      "min_size_in": [3.5, 5],
+      "max_thickness_in": 0.25,
+      "max_raw_cards": 24,
+      "max_toploader_cards": 2,
+      "graded_allowed": false,
+      "tracking": true,
+      "label_price_usd": {"1": 0.82, "2": 1.11, "3": 1.40},
+      "protection": "$20 shipping protection on a single order, up to $50 on combined orders",
+      "rule": "Trading cards only, maximum $20 selling price per item (not including tax), up to 3 oz, no larger than 6.125 x 11.5 in, under 0.25 in thick, at most 24 raw cards or 2 cards in toploaders, graded cards not eligible. The label is bought on eBay and has tracking built in.",
+      "source": "https://www.ebay.com/help/selling/shipping-items/setting-shipping-options/ebay-standard-envelope?id=5308",
+      "check": "check current"
+    },
+    "signature_from": 750,
+    "signature_rule": "On eBay.com, an order whose total (what the buyer paid, including shipping and tax) is $750 or more needs signature confirmation for the seller to be protected if the buyer reports it not received or opens a payment dispute. Not required when the order ships with eBay International Shipping.",
+    "signature_source": "https://www.ebay.com/help/policies/member-behavior-policies/signature-confirmation-policy?id=5154",
+    "title_max_chars": 80,
+    "title_source": "https://developer.ebay.com/api-docs/user-guides/static/trading-user-guide/listing-title.html",
+    "check": "check current"
+  },
+  "tcgplayer": {
+    "tracking_recommended_over": 20,
+    "tracking_required_over": 49.99,
+    "signature_from": 250,
+    "rule": "Orders over $20 should have tracking; orders over $49.99 must ship with tracking; orders of $250 or more must ship with signature confirmation (TCGplayer's shipping guidelines).",
+    "source": "https://help.tcgplayer.com/hc/en-us/articles/202366108-How-should-I-ship-my-TCGplayer-orders",
+    "also": "https://help.tcgplayer.com/hc/en-us/articles/201400697-How-do-I-set-shipping-fees-for-my-products",
+    "tracked_packing_slip": "TCGplayer offers free envelope tracking (a tracked packing slip in a windowed envelope) for eligible Marketplace orders of $49.99 or less.",
+    "tracked_packing_slip_source": "https://help.tcgplayer.com/hc/en-us/articles/44065704451479-How-Does-Envelope-Tracking-Work-for-My-TCGplayer-Orders",
+    "check": "check current"
+  },
+  "weights_oz_estimate": {
+    "_note": "Rough estimates to pick a label weight, not measurements. ETB: retailers list an ETB's shipping weight at about 1.5 lb (Target, Mastermind Toys listings). A sealed booster pack weighs about 21 g (0.75 oz; loosepacks.com pack weight guide). Weigh yours.",
+    "card": 0.06,
+    "penny_sleeve": 0.02,
+    "toploader": 0.25,
+    "team_bag": 0.03,
+    "cardboard": 0.3,
+    "envelope": 0.2,
+    "bubble_mailer": 0.5,
+    "graded_slab": 1.7,
+    "slab_bag": 0.1,
+    "pack": 0.75,
+    "etb": 24,
+    "booster-box": 30,
+    "bundle": 6,
+    "collection": 16,
+    "tin": 10,
+    "blister": 4,
+    "other": 16,
+    "box_and_padding": 8,
+    "double_box": 14
+  }
+}

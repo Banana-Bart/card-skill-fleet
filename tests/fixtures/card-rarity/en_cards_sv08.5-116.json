@@ -1,0 +1,56 @@
+{
+ "category": "Trainer",
+ "id": "sv08.5-116",
+ "localId": "116",
+ "name": "Max Rod",
+ "rarity": "ACE SPEC Rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.624Z",
+   "unit": "EUR",
+   "idProduct": 805510,
+   "avg": 0.67,
+   "low": 0.02,
+   "trend": 0.68,
+   "avg1": 0.63,
+   "avg7": 0.6,
+   "avg30": 0.67,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610471,
+    "lowPrice": 0.1,
+    "midPrice": 0.62,
+    "highPrice": 1000,
+    "marketPrice": 0.49,
+    "directLowPrice": null
+   }
+  }
+ },
+ "updated": "2026-08-20T08:29:03+01:00",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/116"
+}

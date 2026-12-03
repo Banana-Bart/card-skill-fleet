@@ -1,0 +1,37 @@
+{
+ "category": "Pokemon",
+ "id": "A1-001",
+ "localId": "001",
+ "name": "Bulbasaur",
+ "rarity": "One Diamond",
+ "set": {
+  "cardCount": {
+   "official": 226,
+   "total": 286
+  },
+  "id": "A1",
+  "logo": "https://assets.tcgdex.net/en/tcgp/A1/logo",
+  "name": "Genetic Apex",
+  "symbol": "https://assets.tcgdex.net/univ/tcgp/A1/symbol"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": false,
+  "normal": true,
+  "reverse": false,
+  "wPromo": false
+ },
+ "variants_detailed": [
+  {
+   "type": "normal",
+   "size": "standard",
+   "variantId": "generated"
+  }
+ ],
+ "pricing": {
+  "cardmarket": null,
+  "tcgplayer": null
+ },
+ "updated": "2026-03-06T14:10:14Z",
+ "image": "https://assets.tcgdex.net/en/tcgp/A1/001"
+}

@@ -1,0 +1,141 @@
+{
+ "category": "Pokemon",
+ "id": "me06-138",
+ "illustrator": "Kazuki Minami",
+ "image": "https://assets.tcgdex.net/en/me/me06/138",
+ "localId": "138",
+ "name": "Mega Rayquaza ex",
+ "rarity": "Special illustration rare",
+ "set": {
+  "cardCount": {
+   "official": 103,
+   "total": 141
+  },
+  "id": "me06",
+  "name": "Delta Reign"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "variants_detailed": [
+  {
+   "type": "holo",
+   "size": "standard",
+   "thirdParty": {
+    "tcgplayer": 728061,
+    "cardmarket": 918982
+   },
+   "variantId": "jr7oetx1mqug9",
+   "pricing": {
+    "cardmarket": {
+     "updated": "2026-12-02T15:41:47.616Z",
+     "unit": "EUR",
+     "idProduct": 918982,
+     "avg": 301.59,
+     "low": 170,
+     "trend": 227.35,
+     "avg1": 235.47,
+     "avg7": 253.8,
+     "avg30": 281.88,
+     "avg-holo": null,
+     "low-holo": null,
+     "trend-holo": 0,
+     "avg1-holo": null,
+     "avg7-holo": null,
+     "avg30-holo": null
+    },
+    "tcgplayer": {
+     "unit": "USD",
+     "updated": "2026-12-02T15:42:03.320Z",
+     "holofoil": {
+      "productId": 728061,
+      "lowPrice": 304.5,
+      "midPrice": 359.99,
+      "highPrice": 1999.99,
+      "marketPrice": 302.85,
+      "directLowPrice": null
+     }
+    }
+   }
+  }
+ ],
+ "hp": 280,
+ "types": [
+  "Colorless"
+ ],
+ "stage": "Basic",
+ "suffix": "EX",
+ "abilities": [
+  {
+   "type": "Ability",
+   "name": "Ruler's Roar",
+   "effect": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Look at the top 4 cards of your deck and attach a Basic Energy card you find there to this Pokémon. Shuffle the other cards and put them on the bottom of your deck."
+  }
+ ],
+ "attacks": [
+  {
+   "cost": [
+    "Fire",
+    "Lightning",
+    "Colorless"
+   ],
+   "name": "Storm Emerald",
+   "effect": "This attack does 50 damage for each <span class=\"energy-symbol Fire\" title=\"Fire\">Fire</span> Energy and each <span class=\"energy-symbol Lightning\" title=\"Lightning\">Lightning</span> Energy attached to all of your Pokémon.",
+   "damage": "50×"
+  }
+ ],
+ "weaknesses": [
+  {
+   "type": "Lightning",
+   "value": "×2"
+  }
+ ],
+ "resistances": [
+  {
+   "type": "Fighting",
+   "value": "-30"
+  }
+ ],
+ "retreat": 2,
+ "regulationMark": "J",
+ "legal": {
+  "standard": true,
+  "expanded": true
+ },
+ "updated": "2026-11-15T19:30:18Z",
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.616Z",
+   "unit": "EUR",
+   "idProduct": 918982,
+   "avg": 301.59,
+   "low": 170,
+   "trend": 227.35,
+   "avg1": 235.47,
+   "avg7": 253.8,
+   "avg30": 281.88,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:03.320Z",
+   "holofoil": {
+    "productId": 728061,
+    "lowPrice": 304.5,
+    "midPrice": 359.99,
+    "highPrice": 1999.99,
+    "marketPrice": 302.85,
+    "directLowPrice": null
+   }
+  }
+ }
+}

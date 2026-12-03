@@ -1,0 +1,4 @@
+sold_on,item_id,name,order_ref,value,method,signature,insured,tracking,shipped_on,status
+2026-12-02,sv08.5-161,Umbreon ex,27-14052-88731,1077.81,"bubble mailer, tracked package service (for example USPS Ground Advantage), signature confirmation",yes,no,,,to_ship
+2026-12-04,sealed/delta-reign-etb,Delta Reign Elite Trainer Box,27-14090-10442,79.99,"box with padding, tracked package service (for example USPS Ground Advantage)",no,no,,,to_ship
+2026-11-30,me06-138,Mega Rayquaza ex,27-13977-55120,302.85,"bubble mailer, tracked package service (for example USPS Ground Advantage)",no,no,EXAMPLE-TRACKING-1,2026-12-01,shipped

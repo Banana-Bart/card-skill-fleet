@@ -1,0 +1,56 @@
+{
+ "category": "Pokemon",
+ "id": "sv08.5-012",
+ "localId": "012",
+ "name": "Teal Mask Ogerpon ex",
+ "rarity": "Double rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.625Z",
+   "unit": "EUR",
+   "idProduct": 805401,
+   "avg": 3.06,
+   "low": 1,
+   "trend": 2.51,
+   "avg1": 2.16,
+   "avg7": 2.55,
+   "avg30": 2.99,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610367,
+    "lowPrice": 1,
+    "midPrice": 2.45,
+    "highPrice": 999,
+    "marketPrice": 2.17,
+    "directLowPrice": null
+   }
+  }
+ },
+ "updated": "2026-08-20T08:29:03+01:00",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/012"
+}

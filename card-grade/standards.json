@@ -1,0 +1,80 @@
+{
+  "_note": "Graders judge the whole card: centering, corners, edges and surface. Centering only caps the grade, it never earns one. Each centering limit is the bigger border as a percent of both borders on the worse axis (55 means 55/45 or better). null means the grader states no centering figure for that grade. Fees and standards change: check current before you rely on them.",
+  "checked": "2026-12-02",
+  "graders": {
+    "PSA": {
+      "name": "PSA (Professional Sports Authenticator)",
+      "source": "https://www.psacard.com/gradingstandards",
+      "verified_via": [
+        "https://www.gamestop.com/psa",
+        "https://www.cardcenteringcalculator.com/articles/psa-centering-standards"
+      ],
+      "how_checked": "psacard.com refuses automated readers (HTTP 403 on 2026-12-02). The figures were read from GameStop's PSA page, which reproduces PSA's grade definitions, and match a second guide dated 2026-08-22. Check the PSA page in a browser.",
+      "note": "PSA's wording is approximate ('approximately 55/45'). PSA may also add the OC (off-center) qualifier at the grader's discretion instead of lowering the grade.",
+      "centering": [
+        {"grade": 10, "label": "GEM-MT 10", "front": 55, "back": 75, "stated": true},
+        {"grade": 9, "label": "MINT 9", "front": 60, "back": 90, "stated": true},
+        {"grade": 8, "label": "NM-MT 8", "front": 65, "back": 90, "stated": true},
+        {"grade": 7, "label": "NM 7", "front": 70, "back": 90, "stated": true},
+        {"grade": 6, "label": "EX-MT 6", "front": 80, "back": 90, "stated": true},
+        {"grade": 5, "label": "EX 5", "front": 85, "back": 90, "stated": true},
+        {"grade": 4, "label": "VG-EX 4", "front": 85, "back": 90, "stated": true},
+        {"grade": 3, "label": "VG 3", "front": 90, "back": 90, "stated": true},
+        {"grade": 2, "label": "GOOD 2", "front": 90, "back": 90, "stated": true},
+        {"grade": 1.5, "label": "FR 1.5", "front": 90, "back": 90, "stated": true},
+        {"grade": 1, "label": "PR 1", "front": null, "back": null, "stated": true}
+      ]
+    },
+    "CGC": {
+      "name": "CGC Cards",
+      "source": "https://www.cgccards.com/card-grading/grading-scale/",
+      "verified_via": [],
+      "how_checked": "Read directly on 2026-12-02. CGC publishes one scale for TCG, sports and non-sports cards; several figures are written 'for sports and non-sports cards' and no separate TCG centering table is given.",
+      "note": "Where CGC states no figure for a grade, this table uses the next lower grade's figure (the loosest the limit can be) and marks it \"stated\": false. CGC states back limits only for Gem Mint 10 and Mint 9; below that the back is not capped here. Pristine 10's back limit is not stated, so it uses Gem Mint 10's.",
+      "centering": [
+        {"grade": 10, "label": "Pristine 10", "front": 50, "back": 75, "stated": false},
+        {"grade": 10, "label": "Gem Mint 10", "front": 55, "back": 75, "stated": true},
+        {"grade": 9.5, "label": "Mint+ 9.5", "front": 60, "back": 90, "stated": false},
+        {"grade": 9, "label": "Mint 9", "front": 60, "back": 90, "stated": true},
+        {"grade": 8.5, "label": "NM/Mint+ 8.5", "front": 65, "back": null, "stated": false},
+        {"grade": 8, "label": "NM/Mint 8", "front": 65, "back": null, "stated": true},
+        {"grade": 7.5, "label": "Near Mint+ 7.5", "front": 65, "back": null, "stated": true},
+        {"grade": 7, "label": "Near Mint 7", "front": 70, "back": null, "stated": true},
+        {"grade": 6.5, "label": "Ex/NM+ 6.5", "front": 75, "back": null, "stated": false},
+        {"grade": 6, "label": "Ex/NM 6", "front": 75, "back": null, "stated": true},
+        {"grade": 5.5, "label": "Excellent+ 5.5", "front": 85, "back": null, "stated": false},
+        {"grade": 5, "label": "Excellent 5", "front": 85, "back": null, "stated": false},
+        {"grade": 4.5, "label": "VG/Ex+ 4.5", "front": 85, "back": null, "stated": true},
+        {"grade": 4, "label": "VG/Ex 4", "front": 90, "back": null, "stated": false},
+        {"grade": 3.5, "label": "Very Good+ 3.5", "front": 90, "back": null, "stated": true},
+        {"grade": 3, "label": "Very Good 3", "front": null, "back": null, "stated": false}
+      ]
+    }
+  },
+  "not_included": {
+    "BGS": "Beckett's scale page (https://www.beckett.com/grading/scale) refused automated readers on 2026-12-02 and secondary guides disagree on its back tolerances, so BGS is left out rather than guessed. Pass your own limits by adding a grader to a copy of this file (--standards)."
+  },
+  "fees": {
+    "PSA": {
+      "checked": "2026-12-02",
+      "source": "https://www.psacard.com/services/tradingcardgrading",
+      "verified_via": [
+        "https://gradingtimes.com/guides/psa-grading-prices",
+        "https://worthmycard.com/psa-grading-cost-calculator"
+      ],
+      "how_checked": "psacard.com refuses automated readers. Both guides (checked 2026-12-01 and November 2026) list the same US trading card prices and maximum declared values. PSA has paused and reopened its cheapest levels several times in 2026: check current.",
+      "upcharge": "If a card's value after grading is over the level's maximum, PSA moves that card to the level that covers it and bills the difference (https://www.psacard.com/info/max-insured-value).",
+      "excludes": "Shipping both ways, insurance, sales tax and any membership fee are not included.",
+      "currency": "USD",
+      "levels": [
+        {"name": "Value", "price": 39.99, "max_value": 500},
+        {"name": "Standard", "price": 59.99, "max_value": 1000},
+        {"name": "Priority", "price": 79.99, "max_value": 1500},
+        {"name": "Express", "price": 199, "max_value": 2500},
+        {"name": "Super Express", "price": 349, "max_value": 5000},
+        {"name": "Premier", "price": 599, "max_value": 10000}
+      ],
+      "above_top": "Cards over $10,000 go to PSA's Premium levels: pass --fee with the price PSA quotes."
+    }
+  }
+}

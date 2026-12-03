@@ -1,0 +1,56 @@
+{
+ "category": "Pokemon",
+ "id": "sv08.5-178",
+ "localId": "178",
+ "name": "Walking Wake ex",
+ "rarity": "Hyper rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.651Z",
+   "unit": "EUR",
+   "idProduct": 805572,
+   "avg": 6.16,
+   "low": 2.29,
+   "trend": 5.62,
+   "avg1": 8,
+   "avg7": 6.02,
+   "avg30": 6.21,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610533,
+    "lowPrice": 5.43,
+    "midPrice": 7.3,
+    "highPrice": 999,
+    "marketPrice": 6.89,
+    "directLowPrice": 26.71
+   }
+  }
+ },
+ "updated": "2026-06-14T19:08:43+01:00",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/178"
+}

@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-02",
+  "drops": [
+    {
+      "id": "pokemon-day-2027-collection",
+      "name": "Pokémon Day 2027 Collection",
+      "set": "Pokémon Day 2027",
+      "product": "collection",
+      "release": "2027-01-29",
+      "release_time": "",
+      "msrp": 14.99,
+      "confirmed": true,
+      "source": "https://icv2.com/articles/markets/view/63870/pokemon-day-2027-collection-hits-preorder",
+      "signals": {
+        "special_set": false,
+        "chase_usd": 0,
+        "exclusive": false,
+        "limit_per_customer": 0,
+        "preorders_sold_out": false,
+        "prior_premium_pct": 0
+      },
+      "score": 0,
+      "worth_it": false,
+      "why": []
+    },
+    {
+      "id": "30th-celebration-binder-collection",
+      "name": "30th Celebration Binder Collection",
+      "set": "30th Celebration",
+      "product": "collection",
+      "release": "2026-12-04",
+      "release_time": "2026-12-04T09:00:00-05:00",
+      "msrp": 31.99,
+      "confirmed": true,
+      "source": "https://icv2.com/articles/news/view/63260/new-pokemon-tcg-30th-celebration-products-announced",
+      "signals": {
+        "special_set": true,
+        "chase_usd": 0,
+        "exclusive": false,
+        "limit_per_customer": 2,
+        "preorders_sold_out": false,
+        "prior_premium_pct": 0
+      },
+      "score": 0,
+      "worth_it": false,
+      "why": [
+        "test fixture: release_time and limit_per_customer are test values, not store facts"
+      ]
+    }
+  ]
+}

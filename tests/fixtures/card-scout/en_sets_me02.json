@@ -1,0 +1,45 @@
+{
+ "cardCount": {
+  "firstEd": 0,
+  "holo": 68,
+  "normal": 78,
+  "official": 94,
+  "reverse": 84,
+  "total": 130
+ },
+ "cards": [
+  {
+   "id": "me02-001",
+   "image": "https://assets.tcgdex.net/en/me/me02/001",
+   "localId": "001",
+   "name": "Oddish"
+  },
+  {
+   "id": "me02-002",
+   "image": "https://assets.tcgdex.net/en/me/me02/002",
+   "localId": "002",
+   "name": "Gloom"
+  },
+  {
+   "id": "me02-003",
+   "image": "https://assets.tcgdex.net/en/me/me02/003",
+   "localId": "003",
+   "name": "Vileplume"
+  }
+ ],
+ "id": "me02",
+ "legal": {
+  "expanded": true,
+  "standard": false
+ },
+ "logo": "https://assets.tcgdex.net/en/me/me02/logo",
+ "name": "Phantasmal Flames",
+ "releaseDate": "2025-11-14",
+ "serie": {
+  "id": "me",
+  "name": "Mega Evolution"
+ },
+ "abbreviation": {
+  "official": "PFL"
+ }
+}

@@ -1,0 +1,282 @@
+import csv
+import datetime
+import io
+import json
+import os
+import shutil
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from contextlib import redirect_stdout, redirect_stderr
+
+from _load import load, ROOT, FIX
+
+prices = load("card-price", "prices")
+prices.PAUSE = 0
+prices.RETRY_WAIT = 0
+
+HERE = os.path.join(FIX, "card-price")
+D = datetime.date
+
+
+def fixture(name):
+    with open(os.path.join(HERE, name), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def fixture_get(calls):
+    def get(url, headers=None):
+        calls.append(url)
+        path = os.path.join(HERE, prices.cache_key(url))
+        if not os.path.isfile(path):
+            raise prices.HttpError(404, url)
+        with open(path, "rb") as fh:
+            return fh.read()
+    return get
+
+
+def run(*argv):
+    out, err = io.StringIO(), io.StringIO()
+    with redirect_stdout(out), redirect_stderr(err):
+        code = prices.main(list(argv))
+    return code, out.getvalue(), err.getvalue()
+
+
+def row(date, iid, usd, source="tcgplayer-market", name="", eur=""):
+    return {"date": date, "item_id": iid, "name": name, "kind": "card", "variant": "holofoil",
+            "source": source, "price_usd": "" if usd is None else str(usd), "price_eur": eur}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.dir = os.path.join(self.tmp, "cards")
+        os.makedirs(self.dir)
+        self.csv = os.path.join(self.dir, "prices.csv")
+        self.calls = []
+        self._get = prices.http_get
+        prices.http_get = fixture_get(self.calls)
+
+    def tearDown(self):
+        prices.http_get = self._get
+        shutil.rmtree(self.tmp)
+
+    def rows(self):
+        with open(self.csv, encoding="utf-8", newline="") as fh:
+            return list(csv.DictReader(fh))
+
+
+class PickPrice(unittest.TestCase):
+    def test_umbreon_holofoil_and_its_cardmarket_trend(self):
+        p = prices.pick_price(fixture("en_cards_sv08.5-161.json"))
+        self.assertEqual((p["variant"], p["usd"], p["eur"]), ("holofoil", 1077.81, 1289.68))
+
+    def test_a_common_prices_normal_unless_you_ask_for_the_reverse(self):
+        card = fixture("en_cards_me06-001.json")
+        p = prices.pick_price(card)
+        self.assertEqual((p["variant"], p["usd"], p["eur"]), ("normal", 0.13, 0.03))
+        p = prices.pick_price(card, prefer="reverse-holofoil")
+        self.assertEqual((p["variant"], p["usd"], p["eur"]), ("reverse-holofoil", 0.22, 0.05))
+
+    def test_a_card_tcgdex_cannot_price_gives_no_row(self):
+        self.assertIsNone(prices.row_for_card(fixture("en_cards_A1-001.json"), D(2026, 12, 2)))
+
+    def test_cardmarket_only_and_variants_detailed_fallback(self):
+        card = fixture("en_cards_me06-141.json")
+        card["pricing"]["tcgplayer"] = None
+        r = prices.row_for_card(card, D(2026, 12, 2))
+        self.assertEqual((r["source"], r["price_usd"]), ("cardmarket-trend", ""))
+        self.assertTrue(float(r["price_eur"]) > 0)
+        card = fixture("en_cards_me06-141.json")
+        card.pop("pricing")
+        self.assertEqual(prices.pick_price(card)["usd"], 210.92)
+
+    def test_quick_trend_from_cardmarket_averages(self):
+        t = prices.quick_trend(fixture("en_cards_sv08.5-161.json"))
+        self.assertEqual((t["eur"]["avg1"], t["eur"]["avg7"], t["eur"]["avg30"]), (950, 981.41, 1121.12))
+        self.assertAlmostEqual(t["change_7_vs_30"], 100 * (981.41 - 1121.12) / 1121.12)
+        t = prices.quick_trend({"pricing": {"tcgplayer": {"reverse-holofoil": {"marketPrice": 1.0}},
+                                            "cardmarket": {"avg7": 9, "avg30": 9, "avg7-holo": 2,
+                                                           "avg30-holo": 1}}})
+        self.assertEqual(t["change_7_vs_30"], 100.0)
+
+
+class Update(Base):
+    def test_one_row_per_card_per_day(self):
+        code, out, _ = run("update", "sv08.5-161", "me06-141", "--dir", self.dir, "--today", "2026-12-02")
+        self.assertEqual(code, 0)
+        rows = self.rows()
+        self.assertEqual([r["item_id"] for r in rows], ["sv08.5-161", "me06-141"])
+        self.assertEqual(rows[0], {"date": "2026-12-02", "item_id": "sv08.5-161", "name": "Umbreon ex",
+                                   "kind": "card", "variant": "holofoil", "source": "tcgplayer-market",
+                                   "price_usd": "1077.81", "price_eur": "1289.68"})
+        code, out, _ = run("update", "sv08.5-161", "--dir", self.dir, "--today", "2026-12-02")
+        self.assertIn("already has today's row", out)
+        self.assertEqual(len(self.rows()), 2)
+        run("update", "sv08.5-161", "--dir", self.dir, "--today", "2026-12-03")
+        self.assertEqual(len(self.rows()), 3)
+
+    def test_ids_from_the_collection_and_the_watchlist(self):
+        with open(os.path.join(self.dir, "collection.csv"), "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["item_id", "name", "kind", "set", "variant", "qty", "cost_each", "bought_on",
+                        "store", "grade", "status", "sold_on", "sold_price", "note"])
+            w.writerow(["me06-001", "Heracross", "card", "Delta Reign", "reverse-holofoil", "1", "0.25",
+                        "2026-11-07", "", "", "held", "", "", ""])
+            w.writerow(["sv08.5-161", "Umbreon ex", "card", "", "", "1", "900", "", "", "", "sold",
+                        "2026-11-30", "1100", ""])
+            w.writerow(["sealed/delta-reign-etb", "Delta Reign ETB", "sealed", "", "", "2", "49.99", "",
+                        "", "", "held", "", "", ""])
+        with open(os.path.join(self.dir, "watchlist.txt"), "w") as fh:
+            fh.write("# cards I want\nme06-141   # Mega Rayquaza ex MHR\n\nme06-001\nsealed/x\n")
+        ids = prices.tracked_ids(self.dir)
+        self.assertEqual(ids, [("me06-001", "reverse-holofoil"), ("me06-141", None), ("sealed/x", None)])
+        res = prices.do_update(self.dir, ids, D(2026, 12, 2))
+        self.assertEqual([(r["item_id"], r["variant"], r["price_usd"]) for r in res["added"]],
+                         [("me06-001", "reverse-holofoil", "0.22"), ("me06-141", "holofoil", "210.92")])
+        self.assertEqual(res["skipped"], [("sealed/x", "sealed: add its price with `add`")])
+
+    def test_unknown_ids_fail_alone_and_a_429_keeps_what_was_fetched(self):
+        res = prices.do_update(self.dir, [("zz-999", None), ("A1-001", None), ("sv08.5-161", None)],
+                               D(2026, 12, 2))
+        self.assertEqual([i for i, _ in res["failed"]], ["zz-999", "A1-001"])
+        self.assertEqual(len(res["added"]), 1)
+        good = fixture_get(self.calls)
+
+        def then_blocked(url, headers=None):
+            if url.endswith("me06-141"):
+                raise prices.HttpError(429, url)
+            return good(url)
+        prices.http_get = then_blocked
+        with self.assertRaises(prices.PriceError) as ctx:
+            prices.do_update(self.dir, [("me06-001", None), ("me06-141", None)], D(2026, 12, 3))
+        self.assertIn("Stopping", str(ctx.exception))
+        self.assertEqual([r["item_id"] for r in self.rows()], ["sv08.5-161", "me06-001"])
+
+    def test_the_cache_is_reused_within_the_update_window(self):
+        prices.do_update(self.dir, [("sv08.5-161", None)], D(2026, 12, 2))
+        prices.do_update(self.dir, [("sv08.5-161", None)], D(2026, 12, 3))
+        self.assertEqual(len(self.calls), 1)
+        path = os.path.join(self.dir, "cache", "tcgdex", "en_cards_sv08.5-161.json")
+        old = os.path.getmtime(path) - 7 * prices.HOUR
+        os.utime(path, (old, old))
+        prices.do_update(self.dir, [("sv08.5-161", None)], D(2026, 12, 4))
+        self.assertEqual(len(self.calls), 2)
+
+
+class Manual(Base):
+    def test_add_a_sealed_sold_price(self):
+        code, out, _ = run("add", "sealed/delta-reign-etb", "77.52", "--name", "Delta Reign Elite Trainer Box",
+                           "--source", "ebay-sold", "--dir", self.dir, "--today", "2026-12-02")
+        self.assertEqual(code, 0)
+        self.assertEqual(self.rows()[0], {"date": "2026-12-02", "item_id": "sealed/delta-reign-etb",
+                                          "name": "Delta Reign Elite Trainer Box", "kind": "sealed",
+                                          "variant": "", "source": "ebay-sold", "price_usd": "77.52",
+                                          "price_eur": ""})
+        run("add", "sealed/delta-reign-etb", "80", "--date", "2026-12-01", "--dir", self.dir)
+        self.assertEqual(self.rows()[1]["name"], "Delta Reign Elite Trainer Box")
+
+    def test_add_checks_its_input(self):
+        for args, msg in ((["delta-etb", "70", "--kind", "sealed"], "sealed/<slug>"),
+                          (["sealed/x", "0"], "above 0"),
+                          (["sealed/x", "5", "--source", "a,b"], "one word")):
+            code, _, err = run("add", *(args + ["--dir", self.dir]))
+            self.assertEqual(code, 1, args)
+            self.assertIn(msg, err)
+
+
+class History(unittest.TestCase):
+    ROWS = [row("2026-11-01", "a", 100), row("2026-11-20", "a", 80), row("2026-11-25", "a", 90),
+            row("2026-11-25", "a", 110, source="ebay-sold"), row("2026-11-26", "a", None, eur="5"),
+            row("2026-12-02", "a", 120), row("2026-11-25", "b", 10), row("2026-12-02", "b", 9),
+            row("2026-12-01", "c", 3)]
+
+    def test_series_averages_a_day_and_skips_euro_only_rows(self):
+        pts = prices.series(self.ROWS, "a")
+        self.assertEqual(pts, [("2026-11-01", 100.0), ("2026-11-20", 80.0), ("2026-11-25", 100.0),
+                               ("2026-12-02", 120.0)])
+        self.assertEqual(prices.series(self.ROWS, "a", source="ebay-sold"), [("2026-11-25", 110.0)])
+        self.assertEqual(prices.series(self.ROWS, "a", days=10, today=D(2026, 12, 2))[0][0], "2026-11-25")
+        self.assertEqual(prices.series(self.ROWS, "a", today=D(2026, 11, 30))[-1][0], "2026-11-25")
+
+    def test_stats_and_sparkline(self):
+        st = prices.stats(prices.series(self.ROWS, "a"))
+        self.assertEqual((st["first"], st["last"], st["high"], st["low"]), (100.0, 120.0, 120.0, 80.0))
+        self.assertAlmostEqual(st["change_pct"], 20.0)
+        self.assertEqual(st["off_high_pct"], 0.0)
+        self.assertEqual(prices.sparkline([1, 2, 3, 4, 5, 6, 7, 8]), prices.SPARKS)
+        self.assertEqual(prices.sparkline([5, 5, 5]), prices.SPARKS[3] * 3)
+        self.assertEqual(prices.sparkline([]), "")
+
+    def test_movers_compare_against_the_price_days_ago(self):
+        found, short = prices.movers(self.ROWS, 7, D(2026, 12, 2))
+        self.assertEqual([(m["item_id"], round(m["change_pct"], 1)) for m in found],
+                         [("a", 20.0), ("b", -10.0)])
+        self.assertEqual(found[0]["from_date"], "2026-11-25")
+        self.assertEqual(short, ["c"])
+        found, short = prices.movers(self.ROWS, 8, D(2026, 12, 2))
+        self.assertEqual([(m["item_id"], round(m["change_pct"], 1)) for m in found], [("a", 50.0)])
+        self.assertEqual(found[0]["from_date"], "2026-11-20")
+        self.assertEqual(short, ["b", "c"])
+        found, _ = prices.movers(self.ROWS, 7, D(2026, 12, 2), min_price=50)
+        self.assertEqual([m["item_id"] for m in found], ["a"])
+
+
+class Chart(unittest.TestCase):
+    def test_nice_ticks_cover_the_range_in_round_steps(self):
+        self.assertEqual(prices.nice_ticks(140.45, 527.97), [100, 200, 300, 400, 500, 600])
+        self.assertEqual(prices.nice_ticks(0.13, 0.22), [0.1, 0.15, 0.2, 0.25])
+        t = prices.nice_ticks(50, 50)
+        self.assertLess(t[0], 50)
+        self.assertGreater(t[-1], 50)
+
+    def test_the_svg_is_well_formed_with_axes_and_one_line(self):
+        pts = [("2026-10-01", 527.97), ("2026-11-02", 294.94), ("2026-12-02", 140.45)]
+        svg = prices.svg_chart(pts, title="Delta Reign Pokémon Center ETB & more")
+        root = ET.fromstring(svg)
+        ns = "{http://www.w3.org/2000/svg}"
+        texts = [t.text for t in root.iter(ns + "text")]
+        self.assertIn("Delta Reign Pokémon Center ETB & more", texts)
+        for label in ("$100", "$600", "2026-10-01", "2026-11-02", "2026-12-02", "$140.45"):
+            self.assertIn(label, texts)
+        paths = list(root.iter(ns + "path"))
+        self.assertEqual(len(paths), 1)
+        self.assertEqual(paths[0].get("d").count("L"), 2)
+        self.assertEqual(len(list(root.iter(ns + "circle"))), 3)
+
+    def test_one_point_is_not_a_chart(self):
+        with self.assertRaises(prices.PriceError):
+            prices.svg_chart([("2026-12-02", 1.0)])
+
+
+class Commands(Base):
+    def test_show_with_short_history_adds_the_quick_trend(self):
+        run("update", "sv08.5-161", "--dir", self.dir, "--today", "2026-12-02")
+        code, out, _ = run("show", "sv08.5-161", "--dir", self.dir, "--today", "2026-12-02")
+        self.assertEqual(code, 0)
+        self.assertIn("Umbreon ex", out)
+        self.assertIn("$1,077.81", out)
+        self.assertIn("7-day vs 30-day average: -12.5% (falling)", out)
+        code, out, _ = run("show", "sv08.5-161", "--dir", self.dir, "--no-fetch", "--json")
+        self.assertIsNone(json.loads(out)["quick_trend"])
+
+    def test_chart_and_movers_from_the_csv(self):
+        for args in (("sealed/delta-reign-pc-etb", "527.97", "--date", "2026-10-01"),
+                     ("sealed/delta-reign-pc-etb", "140.45", "--date", "2026-12-02")):
+            run("add", *(args + ("--name", "Delta Reign Pokemon Center ETB", "--source",
+                                 "tcgplayer-market", "--dir", self.dir)))
+        out_svg = os.path.join(self.tmp, "c.svg")
+        code, out, _ = run("chart", "sealed/delta-reign-pc-etb", "--svg", out_svg, "--dir", self.dir,
+                           "--today", "2026-12-02")
+        self.assertEqual(code, 0)
+        self.assertIn("2 points", out)
+        ET.parse(out_svg)
+        code, out, _ = run("movers", "--days", "30", "--dir", self.dir, "--today", "2026-12-02", "--json")
+        m = json.loads(out)["movers"][0]
+        self.assertEqual(m["item_id"], "sealed/delta-reign-pc-etb")
+        self.assertAlmostEqual(m["change_pct"], 100 * (140.45 - 527.97) / 527.97)
+        self.assertEqual(self.calls, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

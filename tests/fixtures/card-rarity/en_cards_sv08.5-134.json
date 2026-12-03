@@ -1,0 +1,56 @@
+{
+ "category": "Trainer",
+ "id": "sv08.5-134",
+ "localId": "134",
+ "name": "Atticus",
+ "rarity": "Ultra Rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.624Z",
+   "unit": "EUR",
+   "idProduct": 805528,
+   "avg": 0.61,
+   "low": 0.1,
+   "trend": 0.63,
+   "avg1": 1,
+   "avg7": 0.74,
+   "avg30": 0.62,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610489,
+    "lowPrice": 0.2,
+    "midPrice": 0.78,
+    "highPrice": 999,
+    "marketPrice": 0.58,
+    "directLowPrice": 0.78
+   }
+  }
+ },
+ "updated": "2026-08-20T08:29:03+01:00",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/134"
+}

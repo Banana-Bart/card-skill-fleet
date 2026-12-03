@@ -1,0 +1,46 @@
+{
+ "cardCount": {
+  "firstEd": 0,
+  "holo": 153,
+  "normal": 158,
+  "official": 217,
+  "reverse": 318,
+  "total": 295
+ },
+ "cards": [
+  {
+   "id": "me02.5-001",
+   "image": "https://assets.tcgdex.net/en/me/me02.5/001",
+   "localId": "001",
+   "name": "Erika's Oddish"
+  },
+  {
+   "id": "me02.5-002",
+   "image": "https://assets.tcgdex.net/en/me/me02.5/002",
+   "localId": "002",
+   "name": "Erika's Gloom"
+  },
+  {
+   "id": "me02.5-003",
+   "image": "https://assets.tcgdex.net/en/me/me02.5/003",
+   "localId": "003",
+   "name": "Erika's Vileplume ex"
+  }
+ ],
+ "id": "me02.5",
+ "legal": {
+  "expanded": true,
+  "standard": false
+ },
+ "logo": "https://assets.tcgdex.net/en/me/me02.5/logo",
+ "name": "Ascended Heroes",
+ "releaseDate": "2026-01-30",
+ "serie": {
+  "id": "me",
+  "name": "Mega Evolution"
+ },
+ "symbol": "https://assets.tcgdex.net/univ/me/me02.5/symbol",
+ "abbreviation": {
+  "official": "ASC"
+ }
+}

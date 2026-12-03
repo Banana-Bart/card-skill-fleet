@@ -1,0 +1,2 @@
+card-ship has no network. Its tests use rules.json from card-ship/ (checked 2026-12-02 on eBay's and
+TCGplayer's help pages) and this example log: shipments.csv (made-up order numbers and tracking numbers).

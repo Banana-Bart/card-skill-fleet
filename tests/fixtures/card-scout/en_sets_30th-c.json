@@ -1,0 +1,41 @@
+{
+ "cardCount": {
+  "firstEd": 0,
+  "holo": 30,
+  "normal": 0,
+  "official": 30,
+  "reverse": 0,
+  "total": 30
+ },
+ "cards": [
+  {
+   "id": "30th-c-001",
+   "localId": "001",
+   "name": "Charizard"
+  },
+  {
+   "id": "30th-c-002",
+   "localId": "002",
+   "name": "Delcatty"
+  },
+  {
+   "id": "30th-c-003",
+   "localId": "003",
+   "name": "Metagross"
+  }
+ ],
+ "id": "30th-c",
+ "legal": {
+  "expanded": true,
+  "standard": false
+ },
+ "name": "30th Classic Collection",
+ "releaseDate": "2026-09-16",
+ "serie": {
+  "id": "me",
+  "name": "Mega Evolution"
+ },
+ "abbreviation": {
+  "official": "30C"
+ }
+}

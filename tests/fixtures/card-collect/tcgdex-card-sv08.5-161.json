@@ -1,0 +1,145 @@
+{
+ "category": "Pokemon",
+ "id": "sv08.5-161",
+ "illustrator": "YASHIRO Nanaco",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/161",
+ "localId": "161",
+ "name": "Umbreon ex",
+ "rarity": "Special illustration rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "variants_detailed": [
+  {
+   "type": "holo",
+   "size": "standard",
+   "thirdParty": {
+    "cardmarket": 805555,
+    "tcgplayer": 610516
+   },
+   "variantId": "jr7oetx1mqug9",
+   "pricing": {
+    "cardmarket": {
+     "updated": "2026-12-02T15:41:47.616Z",
+     "unit": "EUR",
+     "idProduct": 805555,
+     "avg": 1257.06,
+     "low": 675,
+     "trend": 1289.68,
+     "avg1": 950,
+     "avg7": 981.41,
+     "avg30": 1121.12,
+     "avg-holo": null,
+     "low-holo": null,
+     "trend-holo": 0,
+     "avg1-holo": null,
+     "avg7-holo": null,
+     "avg30-holo": null
+    },
+    "tcgplayer": {
+     "unit": "USD",
+     "updated": "2026-12-02T15:42:02.041Z",
+     "holofoil": {
+      "productId": 610516,
+      "lowPrice": 919.9,
+      "midPrice": 1176,
+      "highPrice": 5000,
+      "marketPrice": 1077.81,
+      "directLowPrice": null
+     }
+    }
+   }
+  }
+ ],
+ "dexId": [
+  197
+ ],
+ "cameoDexIds": [
+  1024
+ ],
+ "hp": 280,
+ "types": [
+  "Darkness"
+ ],
+ "evolveFrom": "Eevee",
+ "stage": "Stage1",
+ "suffix": "ex",
+ "attacks": [
+  {
+   "cost": [
+    "Darkness",
+    "Colorless",
+    "Colorless"
+   ],
+   "name": "Moon Mirage",
+   "effect": "Your opponent's Active Pokémon is now Confused.",
+   "damage": 160
+  },
+  {
+   "cost": [
+    "Lightning",
+    "Psychic",
+    "Darkness"
+   ],
+   "name": "Onyx",
+   "effect": "Discard all Energy from this Pokémon, and take a Prize card."
+  }
+ ],
+ "weaknesses": [
+  {
+   "type": "Grass",
+   "value": "×2"
+  }
+ ],
+ "retreat": 2,
+ "regulationMark": "H",
+ "legal": {
+  "standard": true,
+  "expanded": true
+ },
+ "updated": "2026-09-06T11:00:03+01:00",
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.616Z",
+   "unit": "EUR",
+   "idProduct": 805555,
+   "avg": 1257.06,
+   "low": 675,
+   "trend": 1289.68,
+   "avg1": 950,
+   "avg7": 981.41,
+   "avg30": 1121.12,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610516,
+    "lowPrice": 919.9,
+    "midPrice": 1176,
+    "highPrice": 5000,
+    "marketPrice": 1077.81,
+    "directLowPrice": null
+   }
+  }
+ }
+}

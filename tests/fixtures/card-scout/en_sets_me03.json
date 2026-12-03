@@ -1,0 +1,46 @@
+{
+ "cardCount": {
+  "firstEd": 0,
+  "holo": 71,
+  "normal": 87,
+  "official": 88,
+  "reverse": 79,
+  "total": 124
+ },
+ "cards": [
+  {
+   "id": "me03-001",
+   "image": "https://assets.tcgdex.net/en/me/me03/001",
+   "localId": "001",
+   "name": "Spinarak"
+  },
+  {
+   "id": "me03-002",
+   "image": "https://assets.tcgdex.net/en/me/me03/002",
+   "localId": "002",
+   "name": "Ariados"
+  },
+  {
+   "id": "me03-003",
+   "image": "https://assets.tcgdex.net/en/me/me03/003",
+   "localId": "003",
+   "name": "Shaymin"
+  }
+ ],
+ "id": "me03",
+ "legal": {
+  "expanded": true,
+  "standard": false
+ },
+ "logo": "https://assets.tcgdex.net/en/me/me03/logo",
+ "name": "Perfect Order",
+ "releaseDate": "2026-03-27",
+ "serie": {
+  "id": "me",
+  "name": "Mega Evolution"
+ },
+ "symbol": "https://assets.tcgdex.net/univ/me/me03/symbol",
+ "abbreviation": {
+  "official": "POR"
+ }
+}

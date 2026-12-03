@@ -1,0 +1,9 @@
+{
+  "orders": [
+    {"id": "o-2027-01-29-1", "drop_id": "pokemon-day-2027-collection", "item_id": "sealed/pokemon-day-2027-collection",
+     "name": "Pokémon Day 2027 Collection", "store": "Target", "url": "https://www.target.com/",
+     "qty": 2, "price_each": 14.99, "release_at": "2027-01-29T09:00:00-05:00", "from": "card-resale",
+     "status": "proposed", "budget": "", "yes_text": "", "yes_at": "", "total": null,
+     "note": "sample card-resale proposal"}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "tcgp",
+ "logo": "https://assets.tcgdex.net/en/tcgp/A1/logo",
+ "name": "Pok\u00e9mon TCG Pocket",
+ "firstSet": {
+  "cardCount": {
+   "official": 226,
+   "total": 286
+  },
+  "id": "A1",
+  "logo": "https://assets.tcgdex.net/en/tcgp/A1/logo",
+  "name": "Genetic Apex",
+  "symbol": "https://assets.tcgdex.net/univ/tcgp/A1/symbol"
+ },
+ "lastSet": {
+  "cardCount": {
+   "official": 93,
+   "total": 131
+  },
+  "id": "B2a",
+  "name": "Paldean Wonders"
+ },
+ "releaseDate": "2024-10-30",
+ "sets": [
+  {
+   "cardCount": {
+    "official": 226,
+    "total": 331
+   },
+   "id": "B1",
+   "logo": "https://assets.tcgdex.net/en/tcgp/B1/logo",
+   "name": "Mega Rising",
+   "symbol": "https://assets.tcgdex.net/univ/tcgp/B1/symbol"
+  },
+  {
+   "cardCount": {
+    "official": 69,
+    "total": 103
+   },
+   "id": "B1a",
+   "name": "Crimson Blaze"
+  },
+  {
+   "cardCount": {
+    "official": 155,
+    "total": 234
+   },
+   "id": "B2",
+   "logo": "https://assets.tcgdex.net/en/tcgp/B2/logo",
+   "name": "Fantastical Parade",
+   "symbol": "https://assets.tcgdex.net/univ/tcgp/B2/symbol"
+  },
+  {
+   "cardCount": {
+    "official": 93,
+    "total": 131
+   },
+   "id": "B2a",
+   "name": "Paldean Wonders"
+  }
+ ]
+}

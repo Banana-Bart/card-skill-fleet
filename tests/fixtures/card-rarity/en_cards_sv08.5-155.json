@@ -1,0 +1,56 @@
+{
+ "category": "Pokemon",
+ "id": "sv08.5-155",
+ "localId": "155",
+ "name": "Espeon ex",
+ "rarity": "Special illustration rare",
+ "set": {
+  "cardCount": {
+   "official": 131,
+   "total": 180
+  },
+  "id": "sv08.5",
+  "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+  "name": "Prismatic Evolutions"
+ },
+ "variants": {
+  "firstEdition": false,
+  "holo": true,
+  "normal": false,
+  "reverse": false,
+  "wPromo": false
+ },
+ "pricing": {
+  "cardmarket": {
+   "updated": "2026-12-02T15:41:47.634Z",
+   "unit": "EUR",
+   "idProduct": 805549,
+   "avg": 163.12,
+   "low": 99,
+   "trend": 152.24,
+   "avg1": 150,
+   "avg7": 166.28,
+   "avg30": 186.24,
+   "avg-holo": null,
+   "low-holo": null,
+   "trend-holo": 0,
+   "avg1-holo": null,
+   "avg7-holo": null,
+   "avg30-holo": null
+  },
+  "tcgplayer": {
+   "unit": "USD",
+   "updated": "2026-12-02T15:42:02.041Z",
+   "holofoil": {
+    "productId": 610510,
+    "lowPrice": 188,
+    "midPrice": 234.86,
+    "highPrice": 1499.99,
+    "marketPrice": 206,
+    "directLowPrice": null
+   }
+  }
+ },
+ "updated": "2026-06-14T19:08:43+01:00",
+ "image": "https://assets.tcgdex.net/en/sv/sv08.5/155"
+}

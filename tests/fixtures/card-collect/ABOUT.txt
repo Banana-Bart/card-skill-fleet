@@ -1,0 +1,8 @@
+Where these fixtures come from (built 2026-12-02):
+
+tcgdex-card-*.json, tcgdex-set-sv08.5.json  real TCGdex responses fetched 2026-12-02
+                            (api.tcgdex.net/v2/en/cards/{id} and /sets/sv08.5), unchanged.
+collection.csv              an example binder written by binder.py add: real cards and product, made-up
+                            costs and dates.
+prices.csv                  written by card-price: the 2026-12-02 rows are real TCGplayer market prices;
+                            every earlier row is made-up example history.

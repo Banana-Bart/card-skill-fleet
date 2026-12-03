@@ -1,0 +1,88 @@
+{
+ "_fixture": "Cut from https://api.tcgdex.net/v2/en/sets/sv08.5 on 2026-12-02: every field kept, the cards list trimmed to 10 of 180.",
+ "cardCount": {
+  "firstEd": 0,
+  "holo": 127,
+  "normal": 81,
+  "official": 131,
+  "reverse": 268,
+  "total": 180
+ },
+ "cards": [
+  {
+   "id": "sv08.5-001",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/001",
+   "localId": "001",
+   "name": "Exeggcute"
+  },
+  {
+   "id": "sv08.5-002",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/002",
+   "localId": "002",
+   "name": "Exeggutor"
+  },
+  {
+   "id": "sv08.5-130",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/130",
+   "localId": "130",
+   "name": "Techno Radar"
+  },
+  {
+   "id": "sv08.5-131",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/131",
+   "localId": "131",
+   "name": "Treasure Tracker"
+  },
+  {
+   "id": "sv08.5-132",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/132",
+   "localId": "132",
+   "name": "Amarys"
+  },
+  {
+   "id": "sv08.5-160",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/160",
+   "localId": "160",
+   "name": "Cornerstone Mask Ogerpon ex"
+  },
+  {
+   "id": "sv08.5-161",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/161",
+   "localId": "161",
+   "name": "Umbreon ex"
+  },
+  {
+   "id": "sv08.5-162",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/162",
+   "localId": "162",
+   "name": "Roaring Moon ex"
+  },
+  {
+   "id": "sv08.5-179",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/179",
+   "localId": "179",
+   "name": "Pikachu ex"
+  },
+  {
+   "id": "sv08.5-180",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/180",
+   "localId": "180",
+   "name": "Terapagos ex"
+  }
+ ],
+ "id": "sv08.5",
+ "legal": {
+  "expanded": true,
+  "standard": false
+ },
+ "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+ "name": "Prismatic Evolutions",
+ "releaseDate": "2025-01-17",
+ "serie": {
+  "id": "sv",
+  "name": "Scarlet & Violet"
+ },
+ "abbreviation": {
+  "official": "PRE"
+ }
+}

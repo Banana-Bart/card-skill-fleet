@@ -1,0 +1,218 @@
+import io
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from contextlib import redirect_stdout, redirect_stderr
+
+from _load import load, ROOT, FIX
+
+budget = load("card-budget", "budget")
+
+EXAMPLE = os.path.join(ROOT, "card-budget", "config.example.json")
+LEDGER = os.path.join(FIX, "card-budget", "ledger.csv")
+DAY = {"name": "Pokémon Day 2027 Collection", "item_id": "sealed/pokemon-day-2027-collection", "qty": 2,
+       "price_each": 14.99, "store": "Pokémon Center", "preorder": False}
+
+
+def cfg(**budget_over):
+    with open(EXAMPLE, encoding="utf-8") as fh:
+        c = json.load(fh)
+    c["budget"].update(budget_over)
+    return c
+
+
+def item(**over):
+    i = dict(DAY)
+    i.update(over)
+    return i
+
+
+def run(argv):
+    out, err = io.StringIO(), io.StringIO()
+    with redirect_stdout(out), redirect_stderr(err):
+        code = budget.main(argv)
+    return code, out.getvalue(), err.getvalue()
+
+
+class Config(unittest.TestCase):
+    def test_missing_file_gives_the_defaults(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = budget.load_config(d)
+        self.assertEqual(c["budget"]["monthly_limit"], 300)
+        self.assertEqual(c["snipe"]["refresh_seconds"], 15)
+        self.assertIn("budget.reserve", c["_defaults_used"])
+        self.assertEqual(c["_path"], "")
+
+    def test_the_example_config_needs_no_defaults(self):
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copy(EXAMPLE, os.path.join(d, "config.json"))
+            c = budget.load_config(d)
+        self.assertEqual(c["_defaults_used"], [])
+        self.assertEqual(c["budget"]["sales_tax_pct"], 8.0)
+
+    def test_a_partial_config_is_merged_over_the_defaults(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "config.json"), "w") as fh:
+                json.dump({"budget": {"monthly_limit": 150}, "mine": {"x": 1}}, fh)
+            c = budget.load_config(d)
+        self.assertEqual(c["budget"]["monthly_limit"], 150)
+        self.assertEqual(c["budget"]["per_item_max"], 200)
+        self.assertEqual(c["mine"], {"x": 1})
+        self.assertIn("budget.per_item_max", c["_defaults_used"])
+        self.assertNotIn("budget.monthly_limit", c["_defaults_used"])
+
+    def test_bad_json_is_an_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "config.json"), "w") as fh:
+                fh.write("{nope")
+            with self.assertRaises(budget.BudgetError):
+                budget.load_config(d)
+
+
+class Ledger(unittest.TestCase):
+    def test_missing_ledger_is_empty(self):
+        self.assertEqual(budget.read_ledger("/nonexistent/ledger.csv"), [])
+
+    def test_reads_numbers_and_accepts_the_folder(self):
+        rows = budget.read_ledger(LEDGER)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(rows[0]["amount"], 107.98)
+        self.assertEqual(rows[0]["qty"], 2)
+        self.assertEqual(rows[3]["type"], "ship")
+        self.assertEqual(len(budget.read_ledger(os.path.dirname(LEDGER))), 6)
+
+    def test_month_spend_is_buys_minus_refunds(self):
+        rows = budget.read_ledger(LEDGER)
+        self.assertEqual(budget.month_spend(rows, "2026-11-30"), 107.98)
+        self.assertEqual(budget.month_spend(rows, "2026-12-02"), 23.75)
+        self.assertEqual(budget.month_spend(rows, "2027-01-29"), 0)
+
+
+class Check(unittest.TestCase):
+    def test_the_example_passes(self):
+        res = budget.check_purchase(cfg(), [], item(), "2027-01-29")
+        self.assertEqual(res["verdict"], "PASS")
+        self.assertEqual(res["total"], 32.38)
+        self.assertEqual(res["remaining_after"], 267.62)
+        self.assertEqual(res["spent_this_month"], 0)
+        self.assertEqual(res["reasons"], [])
+
+    def test_monthly_limit_counts_this_month_only(self):
+        rows = budget.read_ledger(LEDGER)
+        big = item(price_each=130.0, qty=2)                      # 280.80 with tax
+        self.assertEqual(budget.check_purchase(cfg(), rows, big, "2027-01-29")["verdict"], "PASS")
+        res = budget.check_purchase(cfg(), rows, big, "2026-12-02")  # 23.75 already spent
+        self.assertEqual(res["verdict"], "BLOCK")
+        self.assertIn("monthly limit", res["reasons"][0])
+        self.assertEqual(res["spent_this_month"], 23.75)
+
+    def test_reserve(self):
+        res = budget.check_purchase(cfg(reserve=270), [], item(), "2027-01-29")
+        self.assertEqual(res["verdict"], "BLOCK")
+        self.assertIn("reserve", res["reasons"][0])
+        self.assertEqual(budget.check_purchase(cfg(reserve=270), [], item(qty=1), "2027-01-29")["verdict"], "PASS")
+
+    def test_per_item_max_is_before_tax(self):
+        self.assertEqual(budget.check_purchase(cfg(per_item_max=14.99), [], item(), "2027-01-29")["verdict"], "PASS")
+        res = budget.check_purchase(cfg(per_item_max=14.0), [], item(), "2027-01-29")
+        self.assertIn("per-item max", res["reasons"][0])
+
+    def test_quantity_counts_this_months_buys_of_the_same_product(self):
+        rows = budget.read_ledger(LEDGER)
+        tin = {"name": "30th Celebration ex Tin", "item_id": "sealed/30th-celebration-ex-tin", "qty": 2,
+               "price_each": 21.99}
+        res = budget.check_purchase(cfg(), rows, tin, "2026-12-02")   # 2 bought, 1 refunded
+        self.assertEqual(res["verdict"], "BLOCK")
+        self.assertIn("already bought this month", res["reasons"][0])
+        self.assertEqual(budget.check_purchase(cfg(), rows, dict(tin, qty=1), "2026-12-02")["verdict"], "PASS")
+        self.assertEqual(budget.check_purchase(cfg(), rows, tin, "2027-01-02")["verdict"], "PASS")
+        self.assertIn("over your max of 2", budget.check_purchase(cfg(), [], item(qty=3), "2027-01-29")["reasons"][0])
+
+    def test_preorders(self):
+        self.assertEqual(budget.check_purchase(cfg(), [], item(preorder=True), "2027-01-29")["verdict"], "PASS")
+        res = budget.check_purchase(cfg(allow_preorders=False), [], item(preorder=True), "2027-01-29")
+        self.assertIn("pre-orders are off", res["reasons"][0])
+
+    def test_blocked_ids_and_names(self):
+        by_id = budget.check_purchase(cfg(blocked=["SEALED/pokemon-day-2027-collection"]), [], item(), "2027-01-29")
+        self.assertEqual(by_id["verdict"], "BLOCK")
+        by_name = budget.check_purchase(cfg(blocked=["pokémon day"]), [], item(), "2027-01-29")
+        self.assertIn("blocked list", by_name["reasons"][0])
+        other = budget.check_purchase(cfg(blocked=["Prismatic"]), [], item(), "2027-01-29")
+        self.assertEqual(other["verdict"], "PASS")
+
+    def test_bad_items_are_blocked(self):
+        for bad in (item(qty=0), item(qty="two"), item(price_each=-1), item(price_each=None), item(name="", item_id="")):
+            self.assertEqual(budget.check_purchase(cfg(), [], bad, "2027-01-29")["verdict"], "BLOCK", bad)
+
+    def test_shipping_and_the_real_total(self):
+        self.assertEqual(budget.check_purchase(cfg(), [], item(shipping=5.99), "2027-01-29")["total"], 38.37)
+        res = budget.check_purchase(cfg(), [], item(total=301), "2027-01-29")
+        self.assertEqual(res["total"], 301)
+        self.assertEqual(res["estimate"], 32.38)
+        self.assertEqual(res["verdict"], "BLOCK")
+
+
+class Status(unittest.TestCase):
+    def test_profit_and_net_cash(self):
+        s = budget.summary(cfg(), budget.read_ledger(LEDGER), "2026-12-02")
+        self.assertEqual(s["spent_this_month"], 23.75)
+        self.assertEqual(s["remaining"], 276.25)
+        self.assertEqual(s["bought"], 155.48)
+        self.assertEqual(s["sales"], 85.0)
+        self.assertEqual(s["cost_of_sold"], 53.99)
+        self.assertEqual(s["profit_on_sold"], 14.52)
+        self.assertEqual(s["net_cash"], -63.22)
+
+
+class Cli(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = self.tmp.name
+        shutil.copy(EXAMPLE, os.path.join(self.d, "config.json"))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_check_exit_codes(self):
+        code, out, _ = run(["check", "--dir", self.d, "--name", DAY["name"], "--qty", "2", "--price", "14.99",
+                            "--today", "2027-01-29"])
+        self.assertEqual(code, 0)
+        self.assertIn("PASS  2 x Pokémon Day 2027 Collection", out)
+        self.assertIn("$32.38 incl. 8% sales tax", out)
+        code, out, _ = run(["check", "--dir", self.d, "--name", DAY["name"], "--qty", "3", "--price", "14.99",
+                            "--today", "2027-01-29", "--json"])
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(out)["verdict"], "BLOCK")
+
+    def test_log_appends_and_warns_over_the_limit(self):
+        code, out, _ = run(["log", "buy", "--dir", self.d, "--name", "Booster Box", "--qty", "1", "--price", "161.64",
+                            "--store", "Example", "--date", "2026-12-02"])
+        self.assertEqual(code, 0)
+        self.assertIn("estimated 8% sales tax", out)
+        code, out, _ = run(["log", "buy", "--dir", self.d, "--name", "Booster Box", "--amount", "174.57",
+                            "--store", "Example", "--date", "2026-12-03"])
+        self.assertIn("WARNING: this month is now over your $300.00 limit", out)
+        rows = budget.read_ledger(os.path.join(self.d, "ledger.csv"))
+        self.assertEqual([r["amount"] for r in rows], [174.57, 174.57])
+        with open(os.path.join(self.d, "ledger.csv"), encoding="utf-8") as fh:
+            self.assertEqual(fh.readline().strip(), ",".join(budget.LEDGER_HEADER))
+
+    def test_log_needs_an_amount_or_a_price(self):
+        code, _, err = run(["log", "fee", "--dir", self.d, "--name", "eBay fees"])
+        self.assertEqual(code, 1)
+        self.assertIn("--amount", err)
+
+    def test_status(self):
+        shutil.copy(LEDGER, os.path.join(self.d, "ledger.csv"))
+        code, out, _ = run(["status", "--dir", self.d, "--today", "2026-12-02"])
+        self.assertEqual(code, 0)
+        self.assertIn("spent this month   $23.75 of $300.00", out)
+        self.assertIn("profit on sold     $14.52", out)
+        self.assertIn("Not financial advice", out)
+
+
+if __name__ == "__main__":
+    unittest.main()
