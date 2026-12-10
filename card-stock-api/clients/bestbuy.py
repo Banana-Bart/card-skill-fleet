@@ -22,17 +22,25 @@ class BestBuyClient:
     
     def _extract_sku(self, url: str) -> str:
         """Extract SKU from Best Buy product URL."""
-        # URLs like: https://www.bestbuy.com/site/pokemon-tcg-scarlet-violet-elite-trainer-box/6543212.p
-        # SKU is the numeric part before .p
-        m = re.search(r'/(\d{7,})\.p', url)
+        # URLs like: https://www.bestbuy.com/product/pokemon-tcg-.../JJG2TL8S5Q
+        # SKU is the alphanumeric code at the end
+        m = re.search(r'/([A-Z0-9]{8,})\?', url)
+        if m:
+            return m.group(1)
+        # Try without query params
+        m = re.search(r'/([A-Z0-9]{8,})$', url)
         if m:
             return m.group(1)
         # Try query param
-        m = re.search(r'skuId=(\d+)', url)
+        m = re.search(r'skuId=([A-Z0-9]{8,})', url)
         if m:
             return m.group(1)
-        # Fallback: any 7+ digit number
-        m = re.search(r'(\d{7,})', url)
+        # Try the old numeric pattern (for .p URLs)
+        m = re.search(r'/(\d{7,})\.p', url)
+        if m:
+            return m.group(1)
+        # Fallback: any 7+ alphanumeric
+        m = re.search(r'([A-Z0-9]{7,})', url)
         if m:
             return m.group(1)
         raise StockAPIError(f"Could not extract SKU from Best Buy URL: {url}")
