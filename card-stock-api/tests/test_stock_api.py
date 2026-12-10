@@ -26,44 +26,65 @@ class TestTargetClient(unittest.TestCase):
     def test_build_url(self):
         item = {"url": "https://www.target.com/p/test/-/A-87654321"}
         url = self.client.build_url(item)
-        self.assertIn("tcin=87654321", url)
+        self.assertIn("tcins=87654321", url)  # plural!
         self.assertIn("zip=60601", url)
-        self.assertIn("key=eb2551e4accc14f38cc42d32fbc2b2ea", url)
+        self.assertIn("key=9f36aeafbe60771e321a7cc95a78140772ab3e96", url)
     
     def test_parse_in_stock(self):
-        # Minimal Redsky response for in-stock item
+        # New format: product_summary_with_fulfillment_v1 response
         raw = json.dumps({
             "data": {
-                "product": {
-                    "price": {"current_retail": 14.99},
-                    "fulfillment": {
-                        "shipping_options": [{"availability_status": "IN_STOCK", "seller_id": "Target"}],
-                        "store_options": [{"location_id": "1234", "quantity": 5, "availability_status": "IN_STOCK"}]
+                "product_summaries": [{
+                    "tcin": "12345678",
+                    "item": {
+                        "product_description": {"title": "Test Product"}
                     },
-                    "is_preorder": False
-                }
+                    "fulfillment": {
+                        "is_out_of_stock_in_all_store_locations": False,
+                        "sold_out": False,
+                        "shipping_options": {
+                            "availability_status": "IN_STOCK",
+                            "loyalty_availability_status": "IN_STOCK"
+                        },
+                        "store_options": [{
+                            "location_id": "1234",
+                            "location_available_to_promise_quantity": 5,
+                            "order_pickup": {"availability_status": "IN_STOCK"},
+                            "in_store_only": {"availability_status": "IN_STOCK"}
+                        }]
+                    }
+                }]
             }
         }).encode()
         status, price, availability = self.client.parse(raw, {})
         self.assertEqual(status, "InStock")
-        self.assertEqual(price, 14.99)
         self.assertEqual(availability, "both")
     
     def test_parse_out_of_stock(self):
         raw = json.dumps({
             "data": {
-                "product": {
-                    "price": {"current_retail": 14.99},
+                "product_summaries": [{
+                    "tcin": "12345678",
                     "fulfillment": {
-                        "shipping_options": [{"availability_status": "OUT_OF_STOCK"}],
-                        "store_options": []
+                        "is_out_of_stock_in_all_store_locations": True,
+                        "sold_out": True,
+                        "shipping_options": {
+                            "availability_status": "OUT_OF_STOCK",
+                            "loyalty_availability_status": "OUT_OF_STOCK"
+                        },
+                        "store_options": [{
+                            "location_id": "1234",
+                            "location_available_to_promise_quantity": 0,
+                            "order_pickup": {"availability_status": "OUT_OF_STOCK"},
+                            "in_store_only": {"availability_status": "OUT_OF_STOCK"}
+                        }]
                     }
-                }
+                }]
             }
         }).encode()
         status, price, availability = self.client.parse(raw, {})
         self.assertEqual(status, "OutOfStock")
-        self.assertEqual(availability, "none")
+        self.assertEqual(availability, "out_of_stock_all_locations")
 
 
 class TestBestBuyClient(unittest.TestCase):

@@ -1,7 +1,9 @@
 """Target Redsky API client for card-stock-api.
 
-Endpoint: https://redsky.target.com/redsky_aggregations/v1/web/pdp_client_v1?key=...&tcin=...&zip=...
-Or simpler: https://api.target.com/fulfillment/v1/store?zip=...&sku=... (store inventory)
+Correct endpoint: product_summary_with_fulfillment_v1 (for inventory) + pdp_client_v1 (for price)
+Key: 9f36aeafbe60771e321a7cc95a78140772ab3e96 (from scrape.do article)
+Requires: tcins (plural), store_id, zip, state, latitude, longitude, pricing_store_id
+Returns: fulfillment.store_options[] with location_available_to_promise_quantity, availability_status
 """
 import json
 import re
@@ -12,15 +14,20 @@ from utils import http_get, StockAPIError, normalize_status
 
 
 class TargetClient:
-    """Target Redsky API client - fetches store-level inventory by ZIP + TCIN/SKU."""
+    """Target Redsky API client - fetches store-level inventory by ZIP + TCIN + store_id."""
     
-    # Redsky API key (public, used by target.com frontend)
-    REDSKY_KEY = "eb2551e4accc14f38cc42d32fbc2b2ea"
-    REDSKY_BASE = "https://redsky.target.com/redsky_aggregations/v1/web/pdp_client_v1"
+    # Redsky API key for product_summary_with_fulfillment_v1 endpoint (from scrape.do article)
+    REDSKY_KEY = "9f36aeafbe60771e321a7cc95a78140772ab3e96"
+    FULFILLMENT_BASE = "https://redsky.target.com/redsky_aggregations/v1/web/product_summary_with_fulfillment_v1"
+    PRICE_BASE = "https://redsky.target.com/redsky_aggregations/v1/web/pdp_client_v1"
     
     def __init__(self, zip_code: str = None, store_id: str = None):
         self.zip_code = zip_code or "60601"  # default to Chicago loop
-        self.store_id = store_id or "1234"  # default store for pricing/inventory
+        self.store_id = store_id or "1234"  # default store for inventory
+        # Chicago coordinates
+        self.latitude = "41.8781"
+        self.longitude = "-87.6298"
+        self.state = "IL"
     
     def _extract_tcin(self, url: str) -> str:
         """Extract TCIN (Target's product ID) from product URL."""
@@ -40,24 +47,50 @@ class TargetClient:
         raise StockAPIError(f"Could not extract TCIN from Target URL: {url}")
     
     def build_url(self, item: Dict) -> str:
-        """Build Redsky API URL for the item."""
-        tcin = self._extract_tcin(item["url"])
+        """Build Redsky product_summary_with_fulfillment_v1 API URL (for compatibility with tests)."""
+        return self._build_fulfillment_url(self._extract_tcin(item["url"]))
+    
+    def _build_fulfillment_url(self, tcin: str) -> str:
+        """Build Redsky product_summary_with_fulfillment_v1 API URL."""
+        params = {
+            "key": self.REDSKY_KEY,
+            "tcins": tcin,  # plural!
+            "store_id": self.store_id,
+            "pricing_store_id": self.store_id,
+            "zip": self.zip_code,
+            "state": self.state,
+            "latitude": self.latitude,
+            "longitude": self.longitude,
+        }
+        return f"{self.FULFILLMENT_BASE}?{urllib.parse.urlencode(params)}"
+    
+    def _build_price_url(self, tcin: str) -> str:
+        """Build Redsky pdp_client_v1 API URL for price."""
         params = {
             "key": self.REDSKY_KEY,
             "tcin": tcin,
-            "zip": self.zip_code,
-            "state": "IL",
-            "latitude": "41.8781",
-            "longitude": "-87.6298",
+            "store_id": self.store_id,
             "pricing_store_id": self.store_id,
-            "scheduled_delivery_store_id": self.store_id,
-            "fulfillment_test_mode": "grocery_opu_team_member_test",
+            "zip": self.zip_code,
+            "state": self.state,
+            "latitude": self.latitude,
+            "longitude": self.longitude,
         }
-        return f"{self.REDSKY_BASE}?{urllib.parse.urlencode(params)}"
+        return f"{self.PRICE_BASE}?{urllib.parse.urlencode(params)}"
     
     def fetch(self, item: Dict) -> Tuple[bytes, int]:
-        """Fetch raw JSON from Target Redsky API."""
-        url = self.build_url(item)
+        """Fetch raw JSON from Target Redsky fulfillment API."""
+        tcin = self._extract_tcin(item["url"])
+        url = self._build_fulfillment_url(tcin)
+        headers = {
+            "Referer": "https://www.target.com/",
+            "Origin": "https://www.target.com",
+        }
+        return http_get(url, headers)
+    
+    def fetch_price(self, tcin: str) -> Tuple[bytes, int]:
+        """Fetch price data from pdp_client_v1."""
+        url = self._build_price_url(tcin)
         headers = {
             "Referer": "https://www.target.com/",
             "Origin": "https://www.target.com",
@@ -65,75 +98,126 @@ class TargetClient:
         return http_get(url, headers)
     
     def parse(self, raw_data: bytes, item: Dict) -> Tuple[str, float, str]:
-        """Parse Target Redsky response.
+        """Parse Target Redsky product_summary_with_fulfillment_v1 response.
         
         Returns: (status, price, availability_raw)
         
-        Note: The current pdp_client_v1 endpoint returns price but not inventory.
-        This method handles both the old format (with fulfillment.shipping_options)
-        and the new format (price only, no inventory).
+        Response structure (from scrape.do article + testing):
+        {
+          "data": {
+            "product_summaries": [
+              {
+                "tcin": "1012850573",
+                "item": {
+                  "product_description": {"title": "Pokémon TCG 30th Celebration..."},
+                  "fulfillment": {}
+                },
+                "fulfillment": {
+                  "product_id": "1012850573",
+                  "is_out_of_stock_in_all_store_locations": true,
+                  "sold_out": true,
+                  "shipping_options": {
+                    "availability_status": "OUT_OF_STOCK",
+                    "loyalty_availability_status": "OUT_OF_STOCK",
+                    "services": []
+                  },
+                  "store_options": [
+                    {
+                      "search_response_store_type": "PRIMARY",
+                      "location_available_to_promise_quantity": 0.0,
+                      "pre_order_location_available_to_promise_quantity": 0.0,
+                      "location_id": "1234",
+                      "store": {"location_name": "Winchester"},
+                      "order_pickup": {"availability_status": "OUT_OF_STOCK"},
+                      "ship_to_store": {"availability_status": "OUT_OF_STOCK"},
+                      "in_store_only": {"availability_status": "OUT_OF_STOCK"}
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
         """
         try:
             data = json.loads(raw_data.decode("utf-8"))
         except json.JSONDecodeError:
             return "unknown", None, "invalid_json"
         
-        product = data.get("data", {}).get("product", {})
-        if not product:
-            return "unknown", None, "no_product_data"
+        # Response has product_summaries array
+        summaries = data.get("data", {}).get("product_summaries", [])
+        if not summaries:
+            return "unknown", None, "no_product_summaries"
         
+        summary = summaries[0]  # first (and only) TCIN
+        
+        # Fetch price from pdp_client_v1 if item has URL
         price = None
-        price_obj = product.get("price", {})
-        if price_obj:
-            current = price_obj.get("current_retail")
-            if current:
-                price = float(current)
+        if item and item.get("url"):
+            tcin = self._extract_tcin(item["url"])
+            try:
+                price_raw, price_code = self.fetch_price(tcin)
+                if price_code == 200:
+                    price_data = json.loads(price_raw.decode("utf-8"))
+                    product = price_data.get("data", {}).get("product", {})
+                    price_obj = product.get("price", {})
+                    if price_obj:
+                        current = price_obj.get("current_retail")
+                        if current:
+                            price = float(current)
+            except Exception:
+                # If price fetch fails, continue without price
+                pass
         
-        # Check for old format: product.fulfillment with shipping_options/store_options
-        fulfillment = product.get("fulfillment", {})
-        shipping_options = fulfillment.get("shipping_options", [])
+        fulfillment = summary.get("fulfillment", {})
+        
+        # Check if out of stock everywhere
+        if fulfillment.get("is_out_of_stock_in_all_store_locations") is True:
+            return "OutOfStock", price, "out_of_stock_all_locations"
+        
+        if fulfillment.get("sold_out") is True:
+            return "OutOfStock", price, "sold_out"
+        
+        # Check store options (pickup/in-store/ship-to-store)
         store_options = fulfillment.get("store_options", [])
+        local_available = False
+        total_local_qty = 0
+        for opt in store_options:
+            qty = opt.get("location_available_to_promise_quantity", 0)
+            preorder_qty = opt.get("pre_order_location_available_to_promise_quantity", 0)
+            pickup_status = opt.get("order_pickup", {}).get("availability_status")
+            ship_to_store_status = opt.get("ship_to_store", {}).get("availability_status")
+            instore_status = opt.get("in_store_only", {}).get("availability_status")
+            if (pickup_status == "IN_STOCK" or ship_to_store_status == "IN_STOCK" or instore_status == "IN_STOCK") and qty > 0:
+                local_available = True
+                total_local_qty += qty
+            if preorder_qty > 0:
+                # Pre-order available
+                pass
         
-        if shipping_options or store_options:
-            # Old format - parse inventory
-            online_available = False
-            for opt in shipping_options:
-                if opt.get("availability_status") == "IN_STOCK":
-                    online_available = True
-                    break
-            
-            local_available = False
-            store_counts = {}
-            for opt in store_options:
-                loc_id = opt.get("location_id")
-                qty = opt.get("quantity", 0)
-                avail = opt.get("availability_status")
-                if avail == "IN_STOCK" and qty > 0:
-                    local_available = True
-                    store_counts[loc_id] = qty
-            
-            if online_available or local_available:
-                status = "InStock"
-                availability = "online" if online_available else "local"
-                if online_available and local_available:
-                    availability = "both"
+        # Check shipping options (online delivery)
+        shipping = fulfillment.get("shipping_options", {})
+        shipping_status = shipping.get("availability_status")
+        shipping_loyalty_status = shipping.get("loyalty_availability_status")
+        online_available = shipping_status == "IN_STOCK" or shipping_loyalty_status == "IN_STOCK"
+        
+        if online_available or local_available:
+            status = "InStock"
+            if online_available and local_available:
+                availability = "both"
+            elif online_available:
+                availability = "online"
             else:
-                status = "OutOfStock"
-                availability = "none"
+                availability = "local"
         else:
-            # New format - no inventory data in this endpoint
-            # Check item.fulfillment (also doesn't have inventory)
-            item_data = product.get("item", {})
-            item_fulfillment = item_data.get("fulfillment", {})
-            
-            # Check for preorder
-            is_preorder = product.get("is_preorder")
-            if is_preorder is True:
-                return "PreOrder", price, "preorder"
-            
-            # Can't determine inventory from current API
-            status = "unknown"
-            availability = "no_inventory_data"
+            status = "OutOfStock"
+            availability = "none"
+        
+        # Check for preorder
+        # Could also check pre_order_location_available_to_promise_quantity > 0
+        is_preorder = summary.get("is_preorder")
+        if is_preorder is True:
+            return "PreOrder", price, "preorder"
         
         return status, price, availability
 
