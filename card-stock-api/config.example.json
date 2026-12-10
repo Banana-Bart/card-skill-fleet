@@ -1,0 +1,16 @@
+{
+  "stores": {
+    "check_every_minutes": 10,
+    "min_minutes_between_checks": 5,
+    "target_zip": "60601",
+    "bestbuy_zip": "60601",
+    "walmart_zip": "60601",
+    "costco_warehouse_id": "123"
+  },
+  "discord_webhook_url": "https://discord.com/api/webhooks/YOUR_WEBHOOK_HERE",
+  "budget": {
+    "monthly_limit": 300,
+    "per_item_cap": 50,
+    "max_per_product": 2
+  }
+}
